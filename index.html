@@ -99,8 +99,7 @@
   button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
   button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
   #yes { background: var(--pink); }
-  #no  { background: var(--pale); }
-  #no.escaping { position: fixed; z-index: 10; transition: left .22s ease, top .22s ease; }
+  #no  { background: var(--pale); position: relative; z-index: 10; touch-action: none; transition: transform .22s ease; }
 
   #hint { min-height: 1.5em; margin: 14px 0 0; font-size: .95rem; }
 
@@ -126,7 +125,7 @@
   @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .heart { display: none; }
-    #no.escaping { transition: none; }
+    #no { transition: none; }
   }
 </style>
 </head>
@@ -159,7 +158,7 @@
   </svg>
 
   <section id="question">
-    <h1>¿quieres seguir conmigo y vivir muchas cositas bonitas para este 4to año? </h1>
+    <h1>¿quieres seguir conmigo y vivir muchas cositas bonitas para este 4to año? 🥺</h1>
     <div class="buttons">
       <button id="yes">Sí 💖</button>
       <button id="no">No</button>
@@ -168,7 +167,7 @@
   </section>
 
   <section id="answer">
-    <h2>¡¡SABÍA QUE SÍ!! </h2>
+    <h2>¡¡SABÍA QUE SÍ!! 🥹</h2>
     <p>Te amo mucho, mucho, mucho.</p>
     <p>Espero que este año tengamos experiencias todavía más lindas y únicas. Vamos a hacer muchas cosas nuevas juntos y vamos a seguir adelante en todo, siempre de la mano.</p>
     <p>Gracias por todo lo que hemos vivido y por todo lo que viene 💕</p>
@@ -186,31 +185,34 @@
     "¿segura? ",
     "ese botón no funciona :3",
     "jeje, intenta de nuevo",
-    "mejor aprieta el sí ",
+    "mejor aprieta el sí 💖",
     "el no se fue a dar una vuelta",
-    "no hay forma de que digas que no, mi amor "
+    "no hay forma, mi amor "
   ];
   let intentos = 0;
   let yesScale = 1;
 
-  function escape(e) {
+  let dx = 0, dy = 0;
+
+  function huir(e) {
     if (e) e.preventDefault();
-    // Sacamos el botón de la nota (que está rotada) para que se mueva por toda la pantalla
-    if (no.parentElement !== document.body) document.body.appendChild(no);
-    no.classList.add("escaping");
-    const m = 12;
-    const maxX = window.innerWidth - no.offsetWidth - m;
-    const maxY = window.innerHeight - no.offsetHeight - m;
-    no.style.left = Math.max(m, Math.random() * maxX) + "px";
-    no.style.top = Math.max(m, Math.random() * maxY) + "px";
+    const r = no.getBoundingClientRect();
+    const m = 16;
+    const maxX = Math.max(m, window.innerWidth - r.width - m);
+    const maxY = Math.max(m, window.innerHeight - r.height - m);
+    const x = m + Math.random() * (maxX - m);
+    const y = m + Math.random() * (maxY - m);
+    dx += x - r.left;
+    dy += y - r.top;
+    no.style.transform = "translate(" + dx + "px, " + dy + "px)";
     hint.textContent = frases[intentos % frases.length];
     intentos++;
     yesScale = Math.min(yesScale + 0.1, 1.8);
     yes.style.transform = "scale(" + yesScale + ")";
   }
-  no.addEventListener("mouseenter", escape);
-  no.addEventListener("touchstart", escape, { passive: false });
-  no.addEventListener("click", escape);
+  no.addEventListener("mouseenter", huir);
+  no.addEventListener("pointerdown", huir);
+  no.addEventListener("click", huir);
 
   yes.addEventListener("click", () => {
     document.getElementById("question").style.display = "none";
