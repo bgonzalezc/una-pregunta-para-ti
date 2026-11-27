@@ -195,6 +195,8 @@
 
   function escape(e) {
     if (e) e.preventDefault();
+    // Sacamos el botón de la nota (que está rotada) para que se mueva por toda la pantalla
+    if (no.parentElement !== document.body) document.body.appendChild(no);
     no.classList.add("escaping");
     const m = 12;
     const maxX = window.innerWidth - no.offsetWidth - m;
