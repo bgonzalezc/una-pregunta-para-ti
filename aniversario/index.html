@@ -1034,7 +1034,7 @@ const Q=[
 const card=$('qcard');let qi=0,score=0,cur=null;
 function showQ(){
   if(qi>=Q.length){cur=null;
-    const msg=score===Q.length?'¡perfecto! me conoces mejor que nadie 🥹':score>=6?'¡muy bien, mi amor! casi perfecto 💖':'hmm… vamos a tener que hablar más (¿más?) :3';
+    const msg=score===Q.length?'¡perfecto bby de las bbys! me conoces mejor que nadie ':score>=6?'¡muy bien, mi amor! casi perfecto 💖':'hmm… vamos a tener que hablar más okei? :3';
     card.innerHTML=`<div class="q">${score} de ${Q.length} 🎀</div><p style="margin:0;font-weight:800">${msg}</p><p style="margin:8px 0 0">premio: un abrazo larguísimo, canjeable en persona. sigue bajando: ahora sí, la historia y los números.</p><div class="nav"><span></span><button class="btn alt" id="qa">jugar otra vez</button></div>`;
     $('qa').addEventListener('click',()=>{qi=0;score=0;showQ()});if(score>=6)hearts();return}
   const x=Q[qi];cur=x;
@@ -1045,22 +1045,22 @@ function pick(j){
   const x=cur;if(!x)return;const opts=card.querySelectorAll('.opt');if(opts[0].disabled)return;
   const ok=j===x.a;if(ok)score++;$('sc').textContent=score+' correctas';
   opts.forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('ok')});if(!ok)opts[j].classList.add('no');
-  $('fb').innerHTML=(ok?'<b>¡sí! 💖</b> ':'<b>casi… 🙈</b> ')+esc(x.e);
+  $('fb').innerHTML=(ok?'<b>¡sí! 💖</b> ':'<b>me odias</b> ')+esc(x.e);
   const nx=$('nx');nx.hidden=false;nx.focus({preventScroll:true});nx.addEventListener('click',()=>{qi++;showQ()});
 }
 showQ();
 
 /* ---------- historia ---------- */
 const TL=[
- ['mayo 2021','la primera conversación','Ninguno de los dos sabía lo que venía.',''],
- ['30 ago 2021','tu primer WhatsApp','Me escribiste para preguntarme algo muy romántico:','una pregunta · tu mamá · cmo se llama · NSJDWKKSWLLSWLW'],
- ['13 sep 2021','tu primer "te amo" en el chat…','…no fue para mí. Fue para Robert. Al día siguiente, para Edward. Yo esperé mi turno.','te amo robert'],
- ['6 dic 2021','mi primer "te amo"','Escondido entre una reflexión muy profunda de las 11 de la noche. Era en serio.',''],
- ['23 mar 2022','el día que más hablamos','3.137 mensajes en un día. Ya estábamos imaginando vivir juntos.',''],
- ['27 nov 2022','oficialmente pololos','Yo quería pedírtelo de forma romántica, pero te me adelantaste con la mejor frase:','tu ya eras mi pololo pero no lo sabías'],
+ ['mayo 2021','la primera conversación','Y Ninguno de los dos sabía lo que venía.',''],
+ ['30 ago 2021','tu primer WhatsApp','Me escribiste para preguntarme algo muy romántico:','una pregunta - tu mamá - cmo se llama - NSJDWKKSWLLSWLW'],
+ ['13 sep 2021','tu primer "te amo" en el chat…','…no fue para mí. Fue para Robert (la entiendo). Al día siguiente, para Edward. Yo esperé mi turno.','te amo robert'],
+ ['6 dic 2021','mi primer "te amo"','Escondido entre una conversación muy profunda de las 11 de la noche.',''],
+ ['23 mar 2022','el día que más hablamos','3.137 mensajes en un día.'],
+ ['27 nov 2022','oficialmente pololos','Yo quería pedírtelo de forma romántica'],
  ['27 dic 2022','nuestro primer mes','Te escribí a las 00:00 en punto: "FELIZ MES, el mejor mes del año".',''],
- ['24 jun 2023','el día que me equivoqué de mes','Yo juraba que era en octubre. Tú, con paciencia:','noviembre amor'],
- ['2023 – 2026','62.000 km de buses','Terminales, ruta 5 a medianoche y reencuentros que valieron cada hora.',''],
+ ['24 jun 2023','el día que me equivoqué de mes','Yo juraba que era en octubre. Usted,odiandome:','noviembre amor'],
+ ['2023 – 2026','62.000 km de buses','Terminales, ruta 5 a medianoche y reencuentros que valieron cada minuto.',''],
  ['nov 2026','tu licenciatura en psicología','Cuatro años viéndote crecer. Qué orgullo más grande, mi psicóloga.',''],
  ['27 nov 2026','4 años 🎀','Con kilómetros de por medio, pero acá seguimos. Y vamos por muchos más.','']
 ];
