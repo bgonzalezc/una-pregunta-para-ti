@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestros 4 años</title>
 <meta name="claude:search" content="Una página de aniversario tierna en rosado, con fondo de cuadritos, notas blancas con cinta adhesiva y una gatita dibujada. Arriba, una terminal donde se escribe código mientras se arma con caracteres una de cuatro obras: El beso de Klimt, La noche estrellada de Van Gogh, un dibujito con audífonos o una foto de la pareja. Después hay un contador de días, un quiz, la historia de la pareja, números del chat, los kilómetros recorridos para verse y una carta.">
+<meta name="description" content="Una sorpresa para ti, mi amor: 4 años de Benja y Kata.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="feliz 4 años, mi amor 🎀">
+<meta property="og:description" content="Benja & Kata · 27·11·2022 — una sorpresa para ti 💕">
+<meta property="og:url" content="https://bgonzalezc.github.io/una-pregunta-para-ti/aniversario/">
+<meta property="og:image" content="https://bgonzalezc.github.io/una-pregunta-para-ti/aniversario/preview.jpg">
+<meta property="og:image:secure_url" content="https://bgonzalezc.github.io/una-pregunta-para-ti/aniversario/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nota rosada con una gatita que dice feliz 4 años, mi amor, junto a El beso de Klimt hecho con caracteres.">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bgonzalezc.github.io/una-pregunta-para-ti/aniversario/preview.jpg">
+<meta name="theme-color" content="#ffc9da">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="4 años 🎀">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +135,7 @@ body.locked{overflow:hidden}
   <div class="tabs">
     <button class="btn" data-s="kiss" aria-pressed="true">El beso · Klimt</button>
     <button class="btn alt" data-s="star" aria-pressed="false">La noche estrellada · Van Gogh</button>
-    <button class="btn alt" data-s="dib" aria-pressed="false">el dibujito 🎧</button>
+    <button class="btn alt" data-s="dib" aria-pressed="false">el dibujito ✏️</button>
     <button class="btn alt" data-s="nos" aria-pressed="false">nosotros 💕</button>
   </div>
   <div class="term">
@@ -280,6 +302,9 @@ const clamp=x=>x<0?0:x>1?1:x, ease=x=>1-(1-clamp(x))**3;
 const hs=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hearts(){if(reduce)return;for(let i=0;i<36;i++){const h=document.createElement('span');h.className='heart';h.textContent=['🎀','💖','💕','🌸'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.animationDuration=3+Math.random()*3+'s';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}}
+
+/* ---------- se puede instalar en la pantalla de inicio ---------- */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ---------- pregunta de entrada ---------- */
 document.body.classList.add('locked');
@@ -612,8 +637,8 @@ const STAR={id:'star',file:'starry_night.js',aspect:1.035,S:[0,2.6,5.2,7.6,10,12
 
 /* ===== 3. El dibujito ===== */
 const DOODLE_RAW='164,174,.99.99.99.99.99.99.99.43t4.99.60t6.99.37t6.15t8.99.35t10.11t9.99.35t13.7t10.99.34t16.4t11.99.35t17.t12.99.35t30.99.36t29.99.37t28.99.38t27.99.39t28.99.37t31.99.35t33.99.33t35.99.31t41.99.25t41.99.25t40.99.25t40.99.25t40.99.25t40.99.24t40.99.24t38.99.26t36.99.28t35.99.29t33.99.30t32.99.32t30.99.34t31.99.34t32.99.33t32.99.33t16.5t12.99.33t9.12t11.99.55t10.99.57t9.99.56t9.99.57t7.99.59t5.99.99.99.99.99.99.99.99.99.99.99.99.99.99.99.99.99.99.15h26.99.30h40.99.16h52.99.6h62.97h70.91h75.84h83.77h90.72h95.67h98.64h99h2.62h99h4.60h34.46h25.58h15.81h11.57h13.85h9.56h12.89h8.55h8.94h7.54h8.79h9.7h7.54h7.9h7.62h13.5h7.54h7.6h13.58h15.5h6.54h7.5h16.54h18.4h6.54h7.4h17s.52sh19.3h6.54h7.3h2s18.50s8i6s5h2.3h6.54h7.3h2s5i3s11.48s8i9s3h3.2h6.54h7.2h3s3i3s13.48s9i8s3h3.2h6.54h7.2h3s2i3s15.46s12i7s2h4.h6.54h7.h4s2i3s15.11s24.10s14i7sh4.h6.54h7.h4si3s17.3s35.6s15i6sh11.54h12si3s58.3s15i6sh11.54h12i3s6i4s58i4s6i6h11.55h11i3s5i6s56i6s5i6h11.55h11i3s5i6s17i23s16i6s6i5h11.55h11i3s5i7s10i33s11i8s5i5h11.55h11i3h5i7s7i39s7i9h5i5h11.55h11i3h6i7s3i58h5i5h11.55h11i3h6i68h5i5h11.55h11i4h5si67h5i5h11.55h11i5h4i67sh5i4h12.55h12i5h2i68sh4i5h12.56h12i74sh4i4h6ih6.55h15i73h3i3h7i2h6.56h17i72h11i2h6.56h18i70h11i3h6.56h19i69h21.55h19i69h22.53h20i68h24.50h21i69h24.50h21i70h23.49h23i70h22.48h24i70h22.48h24i70h22.48h24i70h22.48h23i71h22.47h24i72h21.47h24i72h21.47h24i23si48h21.47h23i24s2i47h21.47h23i10s5i9s3i29s7i10h21.47h23i8s11i6s3i14s2i8s14i7h21.47h23i6s14i6s2i13s3i7s17i5h21.47h23i4m17si18s2i7m20i4h21.47h23i3sm19i25sm21hi2h21.47h25m22i23sm22h2ih20.48h25m24i20sm15e4sm3h23.49h24m25i18sm16e5sm2h23.49h24m25i18m17e6m2h22.50h24m26i16m18e7mh21.52h23m26i15m18e9h20.54h22m27i14m18e9h18.57h21m21em5i13m18e9mh16.59h21m21em6i12m18e9mh15.64h17m20e3m5i12m17e9m2h13.68h15m19e4m5i11m17e9sm2h10.74h8.2h2m18e5m5i11m16se9m3h2.93hm17e6m5i11m15se9m4h2.93hm14e9m5i11m14se9m5h.95m7e16m5i11m13e9sm6h3.94m8e14m5i11m4e17sm7h4.93m10e12m5i2n5i4m4e16sm8h4.93m12e10m5i2n7i2m4e15m6sim2h5.92m15e7m5i2n7i2m4e13m7si2m2h5.91m19e4m5i3n5i3m5e9m9i4m2h5.91m7im13e2m5i11m5e7m10i5m2h6.90m7i3m18i10m7e2m12i8mh6.89hm7i5m45i10mh6.89hm6i9m40i12mh6.89hm6i11m36i15h7.87h2m6i14m26i22h7.87shm5i21m12i30h7.87s7i63s8.85s8i64s7.85s7i65s7.85s7i65s7.85s7i66s7.83s7i67s7.83s7i67s7.83s7i67s8.81s7i69s7.81s7i8s2i46s3i10s7.81s7i6s6i43s5i9s7.81s7i6s6i18s7i17s7i9s7.80s6i7s6i15s14i13s7i9s7.79s7i7s6i14s16i12s7i9s7.79s7i7s6i12s20i11s7i8s7.79s7i7s6i12s21i10s7i8s7.79s7i7s6i11s23i9s7i9s6.79s7i7s6i10s25i9s7i8s7.78s6i7s7i10s9i6s11i8s7i8s7.78s6i7s7i9s8i10s9i8s7i8s7.78s6i7s7i9s7i12s9i7s7i8s7.77s7i7s7i9s7i13s9i7s6i9s6.77s7i7s7i9s6i15s8i7s7i8s7.76s7i7s7i8s7i16s8i6s7i8s7.76s7i7s6i9s7i17s7i6s7i8s7.76s7i6s7i9s7i17s8i5s7i8s7.76s7i6s7i9s7i18s7i5s7i8s7.77s6i6s7i9s7i18s7i5s7i8s7.77s6i6s7i9s7i19s7i5s6i8s7.77s7i5s7i10s7i18s7i5s6i8s7.77s7i5s6i11s7i18s7i5s7i7s7.77s7i4s7i11s7i18s7i5s7i7s7.77s7i4s7i12s5i19s7i5s7i8s6.34';
-const DIB={id:'dib',file:'dibujito.js',aspect:1.07,S:[0,2.4,4.8,7.2,9.6,12,14.4],END:17.2,names:['paper','star','band','head','face','cups','body'],LN:[301,312,322,331,343,355,367],
- label:'El dibujito armado con caracteres de colores: un animalito con audífonos rosados y una estrellita dorada encima, con notas musicales que salen de los audífonos.',
+const DIB={id:'dib',file:'dibujito.js',aspect:1.07,bg:'#ffffff',S:[0,2.4,4.8,7.2,9.6,12,14.4],END:17.2,names:['paper','star','band','head','face','cups','body'],LN:[301,312,322,331,343,355,367],
+ label:'El dibujito armado con caracteres en blanco y negro: un animalito con audífonos y una estrellita encima, con notas musicales que salen de los audífonos.',
  cap:['> "dibujito con audífonos y estrellita"','> mi favorito de la colección · para kata · benja']};
 {
  const S=DIB.S;let GW=0,GH=0,GRID='';
@@ -634,80 +659,79 @@ const DIB={id:'dib',file:'dibujito.js',aspect:1.07,S:[0,2.4,4.8,7.2,9.6,12,14.4]
    const u=(x+.5)/cols,v=(y+.5)/rows,L=[],k=hs(x,y,3);
    const c=catAt(x/cols,(x+1)/cols,y/rows,(y+1)/rows);
    if(c==='.'){
-    if(k<.14)L.push([S[0]+hs(x,y,2)*2,k<.03?'+':'.',k<.03?'#7a3a5c':'#3e1a2e',0]);
-    if(hs(x,y,9)<.012)L.push([S[0]+1+hs(x,y,10),'·','#ffd6e4',4,hs(x,y,11)*9]);
-    const ds=Math.hypot(u-.49,(v-.13)*1.07);if(ds>.15&&ds<.2&&hs(x,y,12)<.35)L.push([S[1]+.8,'·','#8a7420',0]);
+    if(k<.1)L.push([S[0]+hs(x,y,2)*2,k<.02?'+':'.',k<.02?'#c8c8c8':'#e2e2e2',0]);
+    if(hs(x,y,9)<.012)L.push([S[0]+1+hs(x,y,10),'·','#9a9a9a',4,hs(x,y,11)*9]);
+    const ds=Math.hypot(u-.49,(v-.13)*1.07);if(ds>.15&&ds<.2&&hs(x,y,12)<.35)L.push([S[1]+.8,'·','#b5b5b5',0]);
     for(let s=0;s<2;s++){const [cu,cvv]=CUPS[s],dx=(u-cu)*(s?1:-1),dy=v-cvv,d=Math.hypot(dx,dy);
-     if(dx>.05&&Math.abs(Math.atan2(dy,dx))<.75&&d>.09&&d<.21){const r=Math.round(d*55);if(Math.abs(d*55-r)<.22)L.push([S[5]+1,s?')':'(',P[5],7,d])}}
+     if(dx>.05&&Math.abs(Math.atan2(dy,dx))<.75&&d>.09&&d<.21){const r=Math.round(d*55);if(Math.abs(d*55-r)<.22)L.push([S[5]+1,s?')':'(','#444',7,d])}}
    }
-   else if(c==='t'){const d=Math.hypot(u-.49,(v-.13)*1.07);L.push([S[1]+d*6,d<.05?'@':'*',d<.05?4:2+Math.floor(k*2),4,1])}
-   else if(c==='h'){const band=v<.46;L.push([band?S[2]+Math.abs(u-.5)*2:S[5]+hs(x,y,4)*.8,'#',band?4+Math.floor(k*2):3+Math.floor(k*3),6]);
-    if(!band&&hs(x,y,5)<.15)L.push([S[5]+.9,'♥',P[7],0])}
-   else if(c==='s'){const body=v>=.75;L.push([body?S[6]+(1-v)*4:S[3]+Math.max(0,v-.3)*4,'@',k<.15?'#ffd6e4':'#ffffff',0])}
-   else if(c==='i'){const body=v>=.78;let col=['#c98aa8','#d49ab5','#dfa9c2'][Math.floor(k*3)],ch='▒';
-    if(oval(u,v,.3,.8,.05,.025)||oval(u,v,.7,.8,.05,.025)){col=P[5];ch='o'}
+   else if(c==='t'){const d=Math.hypot(u-.49,(v-.13)*1.07);L.push([S[1]+d*6,d<.05?'@':'*','#000',0])}
+   else if(c==='h'){const band=v<.46;L.push([band?S[2]+Math.abs(u-.5)*2:S[5]+hs(x,y,4)*.8,'#',k<.2?'#2a2a2a':'#000',0])}
+   else if(c==='s'){const body=v>=.75;L.push([body?S[6]+(1-v)*4:S[3]+Math.max(0,v-.3)*4,'@',k<.15?'#222':'#000',0])}
+   else if(c==='i'){const body=v>=.78;let col=['#ececec','#f2f2f2','#e6e6e6'][Math.floor(k*3)],ch='·';
+    if(oval(u,v,.3,.8,.05,.025)||oval(u,v,.7,.8,.05,.025)){col='#b0b0b0';ch='o'}
     L.push([body?S[6]+.8+hs(x,y,7):S[3]+1+hs(x,y,7)*1.2,ch,col,0])}
-   else if(c==='m')L.push([S[4]+hs(x,y,8)*.8,'▓',['#6b4f99','#7d5fae','#5c4287'][Math.floor(k*3)],0]);
-   else if(c==='e'){const hl=hs(x,y,13)<.18;L.push([S[4]+.6+hs(x,y,8)*.6,hl?'✦':'@',hl?'#fffbe0':'#ffffff',0])}
-   else if(c==='n')L.push([S[4]+.9,'@',P[4],0]);
+   else if(c==='m')L.push([S[4]+hs(x,y,8)*.8,'█',k<.15?'#1c1c1c':'#000',0]);
+   else if(c==='e'){if(hs(x,y,13)<.12)L.push([S[4]+.6+hs(x,y,8)*.6,'·','#d0d0d0',0])}
+   else if(c==='n')L.push([S[4]+.9,'@','#000',0]);
    C[y*cols+x]=L;
   }
   return C;
  };
  DIB.meta=t=>`lines ${pad(Math.round(612*ease((t-S[3])/4)),3)}/612 &nbsp;star ${t>S[1]?1:0}/1 &nbsp;notes ${pad(t>S[5]?Math.floor((t-S[5])*1.5)%100:0)}`;
  DIB.fx=t=>{
-  if(t>S[1]+1){const s=.5+.5*Math.sin(t*2.4),x=.49*W,y=.13*H,r=(.06+.03*s)*W;ox.strokeStyle=`rgba(255,240,160,${.25+.35*s})`;ox.lineWidth=1.5;ox.beginPath();ox.moveTo(x-r,y);ox.lineTo(x+r,y);ox.moveTo(x,y-r);ox.lineTo(x,y+r);ox.stroke()}
+  if(t>S[1]+1){const s=.5+.5*Math.sin(t*2.4),x=.49*W,y=.13*H,r=(.06+.03*s)*W;ox.strokeStyle=`rgba(0,0,0,${.15+.25*s})`;ox.lineWidth=1.5;ox.beginPath();ox.moveTo(x-r,y);ox.lineTo(x+r,y);ox.moveTo(x,y-r);ox.lineTo(x,y+r);ox.stroke()}
   if(t<S[5]+.6)return;ox.font=`700 ${fs*2.4}px "JetBrains Mono",monospace`;
   for(let i=0;i<10;i++){const p=((t-S[5])*.22+i/10)%1,s=i%2,[cu,cvv]=CUPS[s];
-   const x=(cu+(s?1:-1)*(.06+p*.12)+Math.sin(p*9+i)*.02)*W,y=(cvv-.04-p*.5)*H;ox.globalAlpha=Math.sin(p*Math.PI);ox.fillStyle=i%3?'#ff8fb1':'#f7dc4a';ox.fillText(i%2?'♪':'♫',x,y)}
+   const x=(cu+(s?1:-1)*(.06+p*.12)+Math.sin(p*9+i)*.02)*W,y=(cvv-.04-p*.5)*H;ox.globalAlpha=Math.sin(p*Math.PI);ox.fillStyle=i%3?'#000':'#666';ox.fillText(i%2?'♪':'♫',x,y)}
   ox.globalAlpha=1};
  DIB.code=[
 `function paper(t){
-  // a dark page, a few pink specks, a quiet night
+  // a white page, a few grey specks, black ink
   each((x,y)=>{
     if(cat(x,y)!='.'||hash(x,y)>.14)return;
-    if(hash(x,y,2)*2<t)tint(x,y,hash(x,y)<.03?'+':'.',DUSK);
+    if(hash(x,y,2)*2<t)tint(x,y,hash(x,y)<.03?'+':'.',SPECK);
   });
-  SPECKS.forEach(s=>twinkle(s,'·',BLUSH));
+  SPECKS.forEach(s=>twinkle(s,'·',GREY));
 }`,
 `function star(t){
   // first the little star, drawn from its heart outward
   each((x,y,u,v)=>{
     if(cat(x,y)!='t')return;
     const d=dist(u,v,490,130);
-    if(d*6<t)tint(x,y,d<50?'@':'*',YELLOW,pulse(T*2.4));
+    if(d*6<t)tint(x,y,d<50?'@':'*',INK);
   });
   glow(490,130,150,'·');               // and a soft glow around it
 }`,
 `function band(t){
-  // the headphones band: pink, from the middle to both sides
+  // the headphones band, from the middle to both sides
   each((x,y,u,v)=>{
     if(cat(x,y)!='h'||v>460)return;
-    if(Math.abs(u-500)*2/1000<t)tint(x,y,'#',PINK,shine(T));
+    if(Math.abs(u-500)*2/1000<t)tint(x,y,'#',INK);
   });
 }`,
 `function head(t){
   // one line, like a pen: ears, round face, little cheeks
   each((x,y,u,v)=>{
     const c=cat(x,y);
-    if(c=='s'&&v<750&&(v-300)*4/1000<t)tint(x,y,'@',CREAM);
-    if(c=='i'&&v<780&&t>1+hash(x,y)*1.2)tint(x,y,'·:'[hash(x,y)*2|0],FILL);
+    if(c=='s'&&v<750&&(v-300)*4/1000<t)tint(x,y,'@',INK);
+    if(c=='i'&&v<780&&t>1+hash(x,y)*1.2)tint(x,y,'·',PAPER);
   });
-  blush(300,800,'o'); blush(700,800,'o');
+  blush(300,800,'o',GREY); blush(700,800,'o',GREY);
 }`,
 `function face(t){
   // the patches around the eyes, the shiny eyes, the tiny nose
   each((x,y)=>{
     const c=cat(x,y);
-    if(c=='m')tint(x,y,'▓',LILAC);
-    if(c=='e')tint(x,y,hash(x,y)<.18?'✦':'@',WHITE);
-    if(c=='n')tint(x,y,'@',PINK[4]);
+    if(c=='m')tint(x,y,'█',INK);
+    if(c=='e')return;                    // the eyes stay paper
+    if(c=='n')tint(x,y,'@',INK);
   });
 }`,
 `function cups(t){
   // the ear cups light up, and the music starts
   each((x,y,u,v)=>{
-    if(cat(x,y)=='h'&&v>=460)tint(x,y,hash(x,y)<.15?'♥':'#',PINK);
+    if(cat(x,y)=='h'&&v>=460)tint(x,y,'#',INK);
   });
   CUPS.forEach((c,s)=>waves(c,s?')':'(',(T*1.1-d*6)%1<.3));
   notes(['♪','♫'],CUPS);              // they float up and fade
@@ -716,8 +740,8 @@ const DIB={id:'dib',file:'dibujito.js',aspect:1.07,S:[0,2.4,4.8,7.2,9.6,12,14.4]
   // and the body, from the bottom up
   each((x,y,u,v)=>{
     const c=cat(x,y);
-    if(c=='s'&&v>=750&&(1000-v)*4/1000<t)tint(x,y,'@',CREAM);
-    if(c=='i'&&v>=780)tint(x,y,'·:'[hash(x,y)*2|0],FILL);
+    if(c=='s'&&v>=750&&(1000-v)*4/1000<t)tint(x,y,'@',INK);
+    if(c=='i'&&v>=780)tint(x,y,'·',PAPER);
   });
   return 'te amo';
 }`];
@@ -830,8 +854,8 @@ async function build(){
   cw=Math.max(SCN.minCell||3.4,W/(SCN.maxCols||152));cols=Math.floor(W/cw);cw=W/cols;fs=cw/.6;ch=fs;rows=Math.ceil(H/ch);
   cx.font=`700 ${fs}px "JetBrains Mono",ui-monospace,monospace`;cx.textBaseline='top';ox.textBaseline='top';
   if(SCN.prep)await SCN.prep();
-  CELLS=SCN.build();LC=new Array(cols*rows).fill(' ');LK=new Array(cols*rows).fill('#000');
-  cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+  CELLS=SCN.build();LC=new Array(cols*rows).fill(' ');LK=new Array(cols*rows).fill(SCN.bg||'#000');
+  cx.fillStyle=SCN.bg||'#000';cx.fillRect(0,0,W,H);
 }
 function cellAt(L,t,x,y){
   for(let i=L.length-1;i>=0;i--){const e=L[i];if(t<e[0])continue;
@@ -841,9 +865,9 @@ function cellAt(L,t,x,y){
   return null;
 }
 function paint(t){
-  const P=PAL[SCN.pal||'gold'];
+  const P=PAL[SCN.pal||'gold'],BG=SCN.bg||'#000';
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    const idx=y*cols+x,e=cellAt(CELLS[idx],t,x,y);let c=' ',col='#000';
+    const idx=y*cols+x,e=cellAt(CELLS[idx],t,x,y);let c=' ',col=BG;
     if(e){c=e[1];col=e[2];const k=e[3];
       if(k===1)col=PAL.gold[Math.max(0,Math.min(6,col+Math.round(Math.sin(t*2.2+x*.45+y*.3))))];
       else if(k===2){const s=Math.sin(t*1.8+x*.07+y*.1);c=s>.4?'/':s<-.4?'\\':'|'}
@@ -855,7 +879,7 @@ function paint(t){
       else if(k===5)c=Math.sin(t*2+x*.16+y*.1)>0?'(':')';
       else if(k===6)col=PAL.pink[Math.max(0,Math.min(7,col+Math.round(Math.sin(t*2.4+x*.3+y*.25))))];
       if(SCN.post)col=SCN.post(t,(x+.5)/cols,(y+.5)/rows,col)}
-    if(c!==LC[idx]||col!==LK[idx]){cx.fillStyle='#000';cx.fillRect(x*cw,y*ch,cw,ch);if(c!==' '){cx.fillStyle=col;cx.fillText(c,x*cw,y*ch)}LC[idx]=c;LK[idx]=col}
+    if(c!==LC[idx]||col!==LK[idx]){cx.fillStyle=BG;cx.fillRect(x*cw,y*ch,cw,ch);if(c!==' '){cx.fillStyle=col;cx.fillText(c,x*cw,y*ch)}LC[idx]=c;LK[idx]=col}
   }
   ox.clearRect(0,0,W,H);if(SCN.fx)SCN.fx(t);
 }
