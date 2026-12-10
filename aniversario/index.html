@@ -1,330 +1,312 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestros 4 años</title>
-<meta name="claude:search" content="Una página de aniversario con estética de terminal: El beso de Klimt armado con caracteres dorados mientras un panel de código se escribe paso a paso. Debajo, un contador de días, un quiz interactivo, la historia de la relación como un registro de commits, números del chat, los kilómetros recorridos para verse y una carta que se escribe sola. Parecido a una consola de programación o a arte ASCII animado.">
+<meta name="claude:search" content="Una página de aniversario tierna en rosado, con fondo de cuadritos, notas blancas con cinta adhesiva y una gatita dibujada. Arriba, una terminal donde se escribe código mientras se arma con caracteres El beso de Klimt o La noche estrellada de Van Gogh. Después hay un contador de días, un quiz, la historia de la pareja, números del chat, los kilómetros recorridos para verse y una carta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: íntima pero con humor de programador; una terminal que en vez de errores imprime cariño
-   IDEA: un script que "pinta" a los dos en hoja de oro, carácter por carácter, como un Klimt en ASCII
-   PICTURE: canvas de caracteres dorados: parches de oro, prado de flores, campana dorada, los dos, tulipanes
-   COLOUR and TYPE: negro cálido, oro, verde prado, rosa tulipán; todo en JetBrains Mono
-   LAYOUT: una columna de terminal de 760px; cada sección es un comando y su salida */
-:root{color-scheme:dark;--bg:#0c0906;--panel:#130e09;--line:#2a2013;--ink:#eadfc6;--dim:#8b7a5c;--gold:#f0c75e;--gold2:#b8892f;--green:#8cc46f;--pink:#ff8fb1;--red:#e9665e}
+/* VOICE: tierna y juguetona, como la primera página que él le hizo ("para ti 🎀")
+   IDEA: un cuaderno de notas rosado pegado con cinta; adentro, una terminal que "pinta" una obra para ella
+   PICTURE: El beso / La noche estrellada armándose en caracteres, dentro de una nota con la gatita encima
+   COLOUR and TYPE: rosado con cuadritos, tinta vino #5a1233, rosado fuerte; Baloo 2 + Nunito, JetBrains Mono solo en la terminal
+   LAYOUT: una columna de notas levemente giradas, cada una con su cinta */
+:root{color-scheme:light;--ink:#5a1233;--pink:#ff8fb1;--hot:#e8457c;--pale:#ffe9f0;--soft:#9a4a6a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
-.band{padding:clamp(34px,6vw,64px) 0}
-.cmd{color:var(--ink);margin:0 0 16px;font-weight:600;overflow-wrap:anywhere}
-.pr{color:var(--green)}.dim{color:var(--dim)}.gold{color:var(--gold)}.pink{color:var(--pink)}
-h2{font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0 0 6px;color:var(--gold);font-weight:700;text-wrap:balance}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}
+body{background-color:#ffc9da;background-image:linear-gradient(90deg,rgba(255,255,255,.55) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.55) 50%,transparent 50%);background-size:44px 44px;color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip;padding:0 16px}
+h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;color:var(--hot);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(30px,6.5vw,44px)}h2{font-size:clamp(28px,6vw,38px)}
+.note{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--pink);padding:44px clamp(18px,4.5vw,34px) 32px;max-width:640px;margin:64px auto 0;transform:rotate(-.8deg)}
+.note:nth-of-type(even){transform:rotate(.8deg)}
+.note::before,.note::after{content:"";position:absolute;top:-14px;width:90px;height:28px;background:repeating-linear-gradient(45deg,#ffd1e0 0 8px,#fff 8px 16px);opacity:.9;border:1px dashed #e8a3bb}
+.note::before{left:14px;transform:rotate(-8deg)}.note::after{right:14px;transform:rotate(7deg)}
+.btn{font:inherit;font-weight:800;color:var(--ink);background:var(--pink);border:3px solid var(--ink);border-radius:14px;padding:10px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--pale)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.muted{color:var(--soft)}
+.heart{position:fixed;bottom:-40px;font-size:1.6rem;pointer-events:none;animation:rise linear forwards;z-index:50}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.heart{display:none}}
 </style>
 </head>
 <body>
 
 <style>
-.term{max-width:760px;margin:0 auto;background:#0a0705;border-inline:1px solid var(--line);min-height:100svh;display:flex;flex-direction:column}
-.thead{padding:14px 16px 10px;font-size:13px;line-height:1.5}
-.thead .top{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font-weight:700}
-.thead .top span:last-child{color:var(--dim);font-weight:400;white-space:nowrap}
-.thead .meta{color:var(--dim);overflow-wrap:anywhere}
-.thead .cap{color:var(--gold);min-height:1.5em}
-.stage{position:relative;background:#000}
+.hero{margin-top:86px;max-width:760px;padding-top:70px;text-align:center}
+#cat{position:absolute;top:-62px;left:50%;width:130px;transform:translateX(-50%) rotate(1.2deg)}
+.tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+.tabs .btn{font-size:15px;padding:8px 16px}
+.tabs .btn[aria-pressed=true]{background:var(--hot);color:#fff}
+.term{background:#0a0705;color:#eadfc6;border:3px solid var(--ink);border-radius:14px;overflow:hidden;text-align:left;font:13px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace}
+.thead{padding:12px 14px 8px}
+.thead .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.thead .top span:last-child{color:#8b7a5c;font-weight:400;white-space:nowrap}
+.thead .meta{color:#8b7a5c;overflow-wrap:anywhere;min-height:1.5em}
+.thead .cap{color:#f0c75e;min-height:1.5em;overflow-wrap:anywhere}
+.stage{background:#000}
 #art{display:block;width:100%}
-.code{border-top:1px solid var(--line);padding:14px 18px 20px;font-size:13px;line-height:1.6;flex:1;min-height:210px}
+.code{border-top:1px solid #2a2013;padding:12px 14px 16px;font-size:12.5px;line-height:1.6;min-height:230px}
 .code .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.code .bar b{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
-.code .bar span{color:var(--dim);white-space:nowrap}
-.code .bar i{font-style:normal;color:var(--gold);letter-spacing:1px}
+.code .bar b{text-decoration:underline;text-underline-offset:3px}
+.code .bar span{color:#8b7a5c;white-space:nowrap}
+.code .bar i{font-style:normal;color:#f0c75e;letter-spacing:1px}
 #src{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9ccb0;font:inherit}
 #src .ln{color:#4d4232;display:inline-block;width:3.2em;user-select:none}
 #src .kw{color:#e58ab0;font-weight:400}#src .fn{color:#f4d27a;font-weight:400}#src .nu{color:#f0b25e;font-weight:400}#src .cm{color:#7a6b55;font-weight:400}
-.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:#f0c75e;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:600px){.code{font-size:10.5px;padding:12px 12px 16px}#src{white-space:pre;overflow-x:auto}#src .ln{width:2.6em}}
-.again{background:none;border:1px solid var(--line);color:var(--dim);padding:6px 12px;border-radius:6px;min-height:36px;font-size:12px}
-.again:hover{color:var(--gold);border-color:var(--gold2)}
-.scrollhint{text-align:center;color:var(--dim);font-size:12px;padding:10px 0 16px}
+.again{margin-top:16px}
+@media(max-width:600px){.code{font-size:10.5px;padding:10px 10px 14px}#src{white-space:pre;overflow-x:auto}#src .ln{width:2.6em}.hero{padding-left:12px;padding-right:12px}}
 </style>
-<header class="term" id="inicio">
-  <div class="thead">
-    <div class="top"><span>~/art <span style="color:var(--green)">$</span> node the_kiss.js</span><span id="clock">t 00.00s</span></div>
-    <div class="meta" id="meta">blocks 00/31 &nbsp;rings 00/51 &nbsp;strokes 0000</div>
-    <div class="cap" id="cap"></div>
+<main class="note hero" id="inicio">
+  <svg id="cat" viewBox="0 0 120 112" aria-hidden="true" stroke="#5a1233" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="20,42 26,8 54,28" fill="#fff"/><polygon points="100,42 94,8 66,28" fill="#fff"/>
+    <polygon points="28,34 31,18 44,29" fill="#ffc2d6" stroke="none"/><polygon points="92,34 89,18 76,29" fill="#ffc2d6" stroke="none"/>
+    <ellipse cx="60" cy="58" rx="48" ry="38" fill="#fff"/>
+    <ellipse cx="28" cy="68" rx="9" ry="5.5" fill="#ffb3cb" stroke="none"/><ellipse cx="92" cy="68" rx="9" ry="5.5" fill="#ffb3cb" stroke="none"/>
+    <g fill="none"><path d="M33 58 Q40 49 47 58"/><path d="M73 58 Q80 49 87 58"/></g>
+    <ellipse cx="60" cy="63" rx="4" ry="2.8" fill="#e8457c" stroke="none"/>
+    <path d="M51 69 Q55.5 75 60 69 Q64.5 75 69 69" fill="none"/>
+    <polygon points="60,95 38,84 38,106" fill="#e8457c"/><polygon points="60,95 82,84 82,106" fill="#e8457c"/><circle cx="60" cy="95" r="6" fill="#ff8fb1"/>
+  </svg>
+  <h1>feliz 4 años, mi amor 🎀</h1>
+  <p class="muted" style="margin:-6px 0 14px">te pinté una obra de arte con código. elige cuál:</p>
+  <div class="tabs">
+    <button class="btn" id="tKiss" aria-pressed="true">El beso · Klimt</button>
+    <button class="btn alt" id="tStar" aria-pressed="false">La noche estrellada · Van Gogh</button>
   </div>
-  <div class="stage"><canvas id="art" role="img" aria-label="El beso de Gustav Klimt hecho con caracteres: una pareja abrazada dentro de un manto de oro, él con bloques negros y plateados, ella con un vestido de anillos, sobre un prado de flores al borde de un acantilado, con hilos dorados que caen desde sus pies."></canvas></div>
-  <div class="code">
-    <div class="bar"><b>the_kiss.js</b><span id="step">step 0/7</span></div>
-    <pre id="src"></pre>
-    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="dim" style="font-size:12px">para kata, 4 años · benja</span><button class="again" id="again">[ ↻ repetir ]</button></div>
+  <div class="term">
+    <div class="thead">
+      <div class="top"><span>~/art <span style="color:#8cc46f">$</span> node <span id="file">the_kiss.js</span></span><span id="clock">t 00.00s</span></div>
+      <div class="meta" id="meta"></div>
+      <div class="cap" id="cap"></div>
+    </div>
+    <div class="stage"><canvas id="art" role="img" aria-label="Una obra famosa armándose con caracteres de colores."></canvas></div>
+    <div class="code">
+      <div class="bar"><b id="file2">the_kiss.js</b><span id="step">step 0/7</span></div>
+      <pre id="src"></pre>
+    </div>
   </div>
-  <div class="scrollhint">↓ baje despacito, la terminal sigue ↓</div>
-</header>
+  <button class="btn alt again" id="again">↻ pintarla otra vez</button>
+</main>
 
 <style>
-.up{font-size:clamp(56px,15vw,120px);line-height:1;color:var(--gold);font-weight:700;margin:8px 0 4px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 24px;margin-top:16px}
-.kv div{display:flex;gap:8px;border-bottom:1px dotted var(--line);padding:6px 0}
-.kv span:first-child{color:var(--dim);flex:1}
-.kv span:last-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(72px,18vw,140px);line-height:.95;color:var(--hot);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.chip{background:var(--pale);border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
+.chip b{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--hot);margin-right:6px}
 </style>
-<section class="band" id="contador">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> uptime --desde 27-11-2022</p>
-    <p class="dim" style="margin:0">juntos oficialmente hace</p>
-    <div class="up" id="days">—</div>
-    <p style="margin:0">días. <span class="dim">// y cada uno lo elegiría otra vez</span></p>
-    <div class="kv">
-      <div><span>semanas</span><span id="weeks">—</span></div>
-      <div><span>meses cumplidos</span><span id="months">—</span></div>
-      <div><span>desde su primer wsp</span><span id="known">—</span></div>
-    </div>
+<section class="note" id="contador" style="text-align:center">
+  <h2>llevamos juntos</h2>
+  <div class="big" id="days">—</div>
+  <p style="margin:0;font-weight:800">días 💕</p>
+  <p class="muted" style="margin:4px 0 0">desde el 27 de noviembre de 2022, y cada uno lo elegiría otra vez</p>
+  <div class="chips">
+    <span class="chip"><b id="weeks">—</b>semanas</span>
+    <span class="chip"><b id="months">—</b>meses</span>
+    <span class="chip"><b id="known">—</b>días desde su primer wsp</span>
   </div>
 </section>
 
 <style>
-.box{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:clamp(16px,4vw,26px);margin-top:18px}
-.qn{color:var(--dim);font-size:13px}
-.q{font-size:clamp(17px,3.4vw,20px);line-height:1.4;color:var(--ink);font-weight:700;margin:6px 0 16px}
-.opts{display:grid;gap:8px}
-.opt{text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:46px}
-.opt:hover:not(:disabled){border-color:var(--gold2);color:var(--gold)}
-.opt .k{color:var(--gold)}
-.opt.ok{border-color:var(--green);color:var(--green)}
-.opt.no{border-color:var(--red);color:var(--red)}
+.qn{font-weight:800;color:var(--soft);font-size:14px}
+.q{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(22px,4.6vw,28px);line-height:1.2;margin:4px 0 16px;color:var(--ink)}
+.opts{display:grid;gap:12px}
+.opt{font:inherit;font-weight:700;text-align:left;color:var(--ink);background:var(--pale);border:3px solid var(--ink);border-radius:14px;padding:10px 16px;min-height:50px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
 .opt:disabled{cursor:default}
-.fb{margin:14px 0 0;min-height:1.6em}
-.fb .ok{color:var(--green)}.fb .no{color:var(--red)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--dim);font-size:13px}
-.next{background:var(--gold);color:#1a1206;border:0;border-radius:8px;padding:10px 18px;font-weight:700;min-height:44px}
-.next[hidden]{display:none}
+.opt.ok{background:#c9f2c7}.opt.no{background:#ffc2c2}
+.fb{margin:16px 0 0;min-height:1.6em}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700;color:var(--soft)}
+.nav .btn[hidden]{display:none}
 </style>
-<section class="band" id="quiz">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> ./quiz --cuanto-me-conoces</p>
-    <h2>¿Cuánto nos conoce?</h2>
-    <p class="dim" style="margin:0">// nueve preguntitas, antes de que vea las respuestas más abajo. sin trampa, ah.</p>
-    <div class="box" id="qcard" aria-live="polite"></div>
+<section class="note" id="quiz">
+  <h2>¿cuánto me conoces? 🧠</h2>
+  <p class="muted" style="margin:-6px 0 18px">nueve preguntitas antes de ver las respuestas más abajo. sin trampa, ah.</p>
+  <div id="qcard" aria-live="polite"></div>
+</section>
+
+<style>
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:16px}
+.tl li{background:var(--pale);border:2px solid var(--ink);border-radius:14px;padding:12px 16px}
+.tl li:nth-child(odd){transform:rotate(-.6deg)}.tl li:nth-child(even){transform:rotate(.6deg)}
+.tl time{display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.tl h3{font-size:21px;margin:6px 0 2px;color:var(--ink)}
+.tl p{margin:0}
+.tl q{display:block;margin-top:8px;background:#fff;border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:6px 12px;font-weight:700;quotes:none;width:fit-content;max-width:100%}
+</style>
+<section class="note" id="historia">
+  <h2>nuestra historia 📖</h2>
+  <p class="muted" style="margin:-6px 0 8px">todo esto pasó de verdad. lo tengo por escrito KSJSKSKS</p>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:8px}
+.mini{background:var(--pale);border:2px solid var(--ink);border-radius:14px;padding:10px 14px}
+.mini b{display:block;font-family:"Baloo 2",sans-serif;font-size:28px;line-height:1.05;color:var(--hot)}
+.mini span{font-size:14px;font-weight:700}
+.duel{margin-top:18px;border:2px dashed var(--ink);border-radius:14px;padding:14px 16px}
+.row{display:grid;grid-template-columns:4em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin-top:8px;font-weight:800;font-size:15px}
+.row i{display:block;height:18px;border:2px solid var(--ink);border-radius:999px;background:var(--hot)}
+.row i.k{background:var(--pink)}
+.row span:last-child{text-align:right}
+</style>
+<section class="note" id="numeros">
+  <h2>nosotros en números 🔢</h2>
+  <p class="muted" style="margin:-6px 0 8px">desde el 30 de agosto de 2021 hasta hoy</p>
+  <div class="grid">
+    <div class="mini"><b>958.469</b><span>mensajes</span></div>
+    <div class="mini"><b>25.358</b><span>"te amo"</span></div>
+    <div class="mini"><b>65.081</b><span>stickers</span></div>
+    <div class="mini"><b>14.015</b><span>fotos</span></div>
+    <div class="mini"><b>10.185</b><span>audios</span></div>
+    <div class="mini"><b>194</b><span>días seguidos hablando</span></div>
+    <div class="mini"><b>3.137</b><span>mensajes el 23-03-22, nuestro récord</span></div>
+    <div class="mini"><b>23:00</b><span>nuestra hora favorita</span></div>
+  </div>
+  <div class="duel">
+    <strong>¿quién dice más "te amo"?</strong>
+    <div class="row"><span>benja</span><i style="width:100%"></i><span>14.957</span></div>
+    <div class="row"><span>kata</span><i class="k" style="width:70%"></i><span>10.401</span></div>
+    <p class="muted" style="margin:10px 0 0;font-size:15px">yo gano en "te amo". tú ganas en despertarme bonito: 505 buenos días contra mis 324.</p>
   </div>
 </section>
 
 <style>
-.log{margin-top:18px}
-.cm{padding:16px 0;border-bottom:1px dashed var(--line)}
-.cm .h{color:var(--gold)}
-.cm .d{color:var(--dim);font-size:13px}
-.cm h3{font-size:17px;margin:8px 0 4px;color:var(--ink)}
-.cm p{margin:0;color:#cbbd9f}
-.cm q{display:block;margin-top:8px;color:var(--pink);quotes:none;padding-left:14px;border-left:2px solid var(--pink)}
-.cm q::before{content:"> ";color:var(--dim)}
-.head{color:var(--green)}
+.kmtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:18px;align-items:center}
+.kmtop svg{width:100%;height:auto;max-width:190px;justify-self:center}
+.kmtop .orb{animation:spin 16s linear infinite;transform-origin:95px 95px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){.kmtop{grid-template-columns:1fr}.kmtop svg{max-width:150px}}
 </style>
-<section class="band" id="historia">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> git log --reverse --nosotros</p>
-    <h2>Nuestra historia, en commits</h2>
-    <p class="dim" style="margin:0">// todo esto pasó de verdad. lo tengo por escrito KSJSKSKS</p>
-    <div class="log" id="log"></div>
+<section class="note" id="kilometros">
+  <h2>kilómetros por amor 🚌</h2>
+  <p class="muted" style="margin:-6px 0 8px">desde que te fuiste a chillán: buses, terminales y airbnbs, sumando los de los dos</p>
+  <div class="kmtop">
+    <div><div class="big" style="font-size:clamp(44px,10vw,80px);white-space:nowrap">62.000 km</div><p style="margin:6px 0 0;font-weight:800">una vuelta y media a la Tierra, solo para darnos un abrazo 🌍</p></div>
+    <svg viewBox="0 0 190 190" aria-hidden="true" stroke="#5a1233" stroke-width="3" stroke-linejoin="round">
+      <circle cx="95" cy="95" r="52" fill="#9fd3ff"/>
+      <path d="M62 78c10-14 30-16 38-6s-4 20 8 26 20 4 22 16-14 22-28 18-14-16-26-18-22-6-22-18 2-12 8-18z" fill="#9be29b"/>
+      <path d="M118 58c10 2 18 8 18 16s-8 6-12 2-12-10-6-18z" fill="#9be29b"/>
+      <ellipse cx="74" cy="104" rx="6" ry="4" fill="#ffb3cb" stroke="none"/><ellipse cx="116" cy="104" rx="6" ry="4" fill="#ffb3cb" stroke="none"/>
+      <path d="M80 92 Q84 87 88 92M102 92 Q106 87 110 92" fill="none"/>
+      <g class="orb"><circle cx="95" cy="95" r="80" fill="none" stroke-dasharray="3 8" stroke-width="2"/><path d="M95 26c-7-6-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-5 8-12 14z" fill="#e8457c"/></g>
+    </svg>
   </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="mini"><b>+80</b><span>reencuentros</span></div>
+    <div class="mini"><b>~9</b><span>escapadas juntos</span></div>
+    <div class="mini"><b>~825 h</b><span>de bus entre los dos</span></div>
+    <div class="mini"><b>~400 km</b><span>santiago ↔ chillán</span></div>
+  </div>
+  <p class="muted" style="margin:12px 0 0;font-size:15px">algarrobo, viña, la zona de conce y varios airbnb… y hoy, otro más. estimación sacada del chat. cada kilómetro valió la pena.</p>
 </section>
 
 <style>
-.stats{margin-top:18px}
-.bars{margin-top:22px}
-.bars .t{color:var(--gold);font-weight:700;margin-bottom:6px}
-.br{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:10px;font-size:13px;align-items:center}
-.br .b{white-space:nowrap;overflow:hidden;color:var(--gold);letter-spacing:-1px}
-.br .b.k{color:var(--green)}
-.br span:last-child{text-align:right;white-space:nowrap}
+.letter{display:none;text-align:left}
+.letter p{margin:0 0 12px;font-size:17.5px}
+.letter .sig{text-align:right;font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--hot);font-size:22px}
 </style>
-<section class="band" id="numeros">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> stats chat_mi_amor.txt</p>
-    <h2>Nosotros en números</h2>
-    <p class="dim" style="margin:0">// del 30-08-2021 a hoy</p>
-    <div class="kv stats">
-      <div><span>mensajes</span><span>958.469</span></div>
-      <div><span>"te amo"</span><span>25.358</span></div>
-      <div><span>stickers</span><span>65.081</span></div>
-      <div><span>audios</span><span>10.185</span></div>
-      <div><span>fotos</span><span>14.015</span></div>
-      <div><span>"^^"</span><span>18.952</span></div>
-      <div><span>días seguidos hablando</span><span>194</span></div>
-      <div><span>día récord (23-03-22)</span><span>3.137 msj</span></div>
-      <div><span>hora favorita</span><span>23:00</span></div>
-      <div><span>msj después de las 00</span><span>1 de 5</span></div>
-    </div>
-    <div class="bars">
-      <div class="t">"te amo" --por-persona</div>
-      <div class="br"><span>benja</span><span class="b" data-n="14957"></span><span>14.957</span></div>
-      <div class="br"><span>kata</span><span class="b k" data-n="10401"></span><span>10.401</span></div>
-      <p class="dim" style="margin:10px 0 0;font-size:13px">// yo gano en "te amo". usted gana en despertarme bonito: 505 buenos días contra mis 324.</p>
-    </div>
+<section class="note" id="carta" style="text-align:center">
+  <h2>y por último, una carta 💌</h2>
+  <button class="btn" id="openl">abrir carta</button>
+  <div class="letter" id="letter">
+    <p>Mi Kata, mi amor:</p>
+    <p>Usted no sabe lo chistoso que es leer cómo empezamos. Un "tu mamá cmo se llama" y un teclazo, y de ahí no paramos más. Casi un millón de mensajes después, todavía me pongo contento cada vez que me sale su nombre en la pantalla.</p>
+    <p>Cuatro años, amor. En este tiempo la vi crecer muchísimo: la vi estudiar, cansarse, levantarse otra vez y terminar su licenciatura con unas notas que me tienen orgulloso hasta hoy. Y entremedio, casi 62.000 kilómetros de buses para vernos, que volvería a recorrer todos. La vi reírse con mis tonteras, aguantarme los stickers y corregirme cuando me equivoqué de mes (nunca más, lo juro).</p>
+    <p>También sé que no todo ha sido fácil, sobre todo este año, y que la distancia pesa. Por eso quiero que esto no sea solo un regalo bonito: quiero que sea un recordatorio de que la elijo a usted, todos los días, y que quiero seguir demostrándoselo con hechos.</p>
+    <p>Le debo una petición de pololeo romántica, así que aquí va, con cuatro años de atraso: ¿quiere seguir siendo mi polola? Yo ya sé que sí. Usted ya era mi polola, aunque no lo sabía ^^</p>
+    <p>Gracias por cada buenos días, por cada audio, por cada "te amo" a las tres de la mañana. Sueño con el día en que ya no tengamos que despedirnos, con nuestra casita y todo lo que viene.</p>
+    <p>Feliz aniversario, mi vida. Te amo con todo mi corazón.</p>
+    <p class="sig">su Benja 🌷</p>
   </div>
 </section>
 
-<style>
-.kmbig{font-size:clamp(48px,13vw,104px);line-height:1;color:var(--gold);font-weight:700;margin:10px 0 6px;white-space:nowrap}
-.earthbar{margin-top:16px;font-size:13px}
-.earthbar .b{color:var(--gold);white-space:nowrap;overflow:hidden;display:block;letter-spacing:-1px}
-.orbit{white-space:pre;color:var(--gold2);font:13px/1.15 "JetBrains Mono",ui-monospace,monospace;margin:18px 0 0;overflow:hidden}
-.orbit .e{color:#4b8fb8}.orbit .l{color:var(--green)}.orbit .h{color:var(--pink)}
-</style>
-<section class="band" id="kilometros">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> km --total --los-dos</p>
-    <h2>Kilómetros por amor</h2>
-    <p class="dim" style="margin:0">// desde que usted se fue a chillán: buses, terminales y airbnbs, sumados</p>
-    <div class="kmbig">62.000 km</div>
-    <p style="margin:0">≈ <span class="gold">una vuelta y media a la Tierra</span>, solo para darnos un abrazo.</p>
-    <div class="earthbar"><span class="dim">vueltas a la tierra</span><span class="b" id="lap"></span><span class="dim">1,55 × 40.075 km</span></div>
-    <pre class="orbit" id="orbit" aria-hidden="true"></pre>
-    <div class="kv">
-      <div><span>reencuentros</span><span>+80</span></div>
-      <div><span>escapadas juntos</span><span>~9</span></div>
-      <div><span>horas de bus (los dos)</span><span>~825 h</span></div>
-      <div><span>santiago ↔ chillán</span><span>~400 km</span></div>
-    </div>
-    <p class="dim" style="margin:14px 0 0;font-size:13px">// algarrobo, viña, la zona de conce y varios airbnb… y hoy, otro más. estimación sacada del chat. cada kilómetro valió la pena.</p>
-  </div>
-</section>
-
-<style>
-.openl{background:transparent;color:var(--gold);border:1px dashed var(--gold2);border-radius:8px;padding:14px 18px;min-height:48px;margin-top:18px;width:100%;text-align:left}
-.openl:hover{background:#f0c75e10}
-.letter{white-space:pre-wrap;margin-top:18px;font-size:15.5px;line-height:1.8;color:var(--ink);min-height:1em}
-.letter .sig{color:var(--pink)}
-</style>
-<section class="band" id="carta">
-  <div class="wrap">
-    <p class="cmd"><span class="pr">~/nosotros $</span> cat carta_para_kata.txt</p>
-    <h2>Y por último, una carta</h2>
-    <button class="openl" id="openl">[ presione aquí para abrirla ]<span class="cursor" style="margin-left:6px"></span></button>
-    <div class="letter" id="letter" aria-live="polite"></div>
-  </div>
-</section>
-
-<style>
-footer{border-top:1px solid var(--line);padding:28px 14px 40px;text-align:center;color:var(--dim);font-size:13px}
-</style>
-<footer><span class="pr">~/nosotros $</span> exit<br>proceso terminado con código <span class="pink">♥</span> · benja para kata · 4 años y contando</footer>
+<footer style="text-align:center;padding:48px 0 56px;font-weight:800">hecho con amor por benja, para kata 🎀</footer>
 
 <script>
 {
-/* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('es-CL');
 const clamp=x=>x<0?0:x>1?1:x, ease=x=>1-(1-clamp(x))**3;
 const hs=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hearts(){if(reduce)return;for(let i=0;i<36;i++){const h=document.createElement('span');h.className='heart';h.textContent=['🎀','💖','💕','🌸'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.animationDuration=3+Math.random()*3+'s';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}}
 
 /* ---------- contador ---------- */
-const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const start=new Date(2022,10,27), first=new Date(2021,7,30);
-const dd=(a,b)=>Math.round((b-a)/864e5);
-const DAYS=dd(start,today);
-let mo=(today.getFullYear()-start.getFullYear())*12+today.getMonth()-start.getMonth(); if(today.getDate()<27)mo--;
-$('days').textContent=fmt(DAYS);$('weeks').textContent=fmt(Math.floor(DAYS/7));$('months').textContent=fmt(mo);$('known').textContent=fmt(dd(first,today))+' días';
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const start=new Date(2022,10,27),first=new Date(2021,7,30),dd=(a,b)=>Math.round((b-a)/864e5);
+const DAYS=dd(start,today);let mo=(today.getFullYear()-start.getFullYear())*12+today.getMonth()-start.getMonth();if(today.getDate()<27)mo--;
+$('days').textContent=fmt(DAYS);$('weeks').textContent=fmt(Math.floor(DAYS/7));$('months').textContent=fmt(mo);$('known').textContent=fmt(dd(first,today));
 
-/* ---------- arte: the_kiss.js ---------- */
-const cv=$('art'), cx=cv.getContext('2d');
-let W=0,H,cols,rows,cw,ch,fs,CELLS=[],RECTS=[],RINGS=[];
-const GOLD=['#4a3412','#6b4e18','#94701f','#c4961f','#e0b52c','#f0c93a','#f7da5c','#fde88a'];
+/* ---------- motor de arte en caracteres ---------- */
+const cv=$('art'),cx=cv.getContext('2d');
+let W=0,H,cols,rows,cw,ch,fs,CELLS=[],SCN=null;
+const PAL={
+  gold:['#4a3412','#6b4e18','#94701f','#c4961f','#e0b52c','#f0c93a','#f7da5c','#fde88a'],
+  blue:['#081633','#0f2a5e','#173f8a','#2457ad','#3d75c7','#6797db','#9dbdeb','#d3e3f7'],
+  yel:['#6b4a0c','#a87a12','#d9a61c','#f0c42e','#f7dc4a','#fff09a','#fffbe0']
+};
 const BROWN=['#150e06','#1f150a','#2a1d0e','#36260f','#433014'];
 const GRASS=['#2f6331','#3d7a3a','#4f8f44','#66a652','#7fbd62'];
 const BLOOM=['#e5534b','#3d6fe0','#b259d9','#f4f1ea','#f5c542','#ff8fb1'];
-const S=[0,2.8,5.4,8,10.8,13.6,16.4], END=19.8;
-const NAMES=['gold','meadow','aura','robe','dress','lovers','vines'];
-const ground=u=>.70+.018*Math.sin(u*11)+.01*Math.sin(u*27);
-const CLIFF=.83;
-const bellR=v=>.6+.2*Math.pow(clamp((v-.03)/.72),.9);
-const bellTop=u=>.035+(u<.33?(.33-u)*.6:0);
-const bellBot=u=>u>.69?.725:.79;
-const inBell=(u,v)=>u>=.27&&v>=bellTop(u)&&v<=bellBot(u)&&u<bellR(v);
-const isRobe=(u,v)=>u<.5+.08*clamp((v-.15)/.6);
-const oval=(u,v,cu,cvv,ru,rv,a=0)=>{const du=u-cu,dv=(v-cvv)*1.0,c=Math.cos(a),s=Math.sin(a),x=du*c+dv*s,y=-du*s+dv*c;return (x/ru)**2+(y/rv)**2<1};
+const oval=(u,v,cu,cvv,ru,rv,a=0)=>{const du=u-cu,dv=v-cvv,c=Math.cos(a),s=Math.sin(a),x=du*c+dv*s,y=-du*s+dv*c;return (x/ru)**2+(y/rv)**2<1};
+const DIRS='-\\|/-\\|/';
 
-function build(){
-  W=cv.parentElement.clientWidth; H=Math.round(W*1.035);
-  const d=Math.min(2,devicePixelRatio||1);
-  cv.width=Math.round(W*d); cv.height=Math.round(H*d); cv.style.height=H+'px';
-  cx.setTransform(d,0,0,d,0,0);
-  cw=Math.max(5,W/112); cols=Math.ceil(W/cw); fs=cw/.6; ch=fs*1.0; rows=Math.ceil(H/ch);
-  cx.font=`700 ${fs}px "JetBrains Mono",ui-monospace,monospace`; cx.textBaseline='top';
-  // bloques del manto de él
-  RECTS=[];for(let i=0;i<31;i++){const t=hs(i,5,7);RECTS.push({u:.285+hs(i,1,7)*.19,v:.09+hs(i,2,7)*.64,w:.008+hs(i,3,7)*.03,h:.03+hs(i,4,7)*.1,c:t<.68?0:t<.94?1:2})}
-  // anillos del vestido de ella
-  RINGS=[];for(let i=0;i<51;i++){const u=.51+hs(i,6,7)*.26,v=.17+hs(i,7,7)*.53;RINGS.push({u,v,r:(1.6+hs(i,8,7)*2.6)*cw,c:u<.6&&hs(i,9,7)<.55?BLOOM[[0,2,1,5][i%4]]:null})}
-  CELLS=new Array(cols*rows);
+/* ===== El beso (Klimt, 1908) ===== */
+const KISS={file:'the_kiss.js',S:[0,2.8,5.4,8,10.8,13.6,16.4],END:19.8,names:['gold','meadow','aura','robe','dress','lovers','vines'],LN:[112,126,138,149,159,170,181],pal:'gold',
+ cap:['> "the kiss", gustav klimt, 1908','> para kata, 4 años · '+fmt(DAYS)+' días · 62.000 km · benja'],sparks:true};
+{
+ const S=KISS.S,ground=u=>.70+.018*Math.sin(u*11)+.01*Math.sin(u*27),CLIFF=.83;
+ const bellR=v=>.6+.2*Math.pow(clamp((v-.03)/.72),.9),bellTop=u=>.035+(u<.33?(.33-u)*.6:0),bellBot=u=>u>.69?.725:.79;
+ const inBell=(u,v)=>u>=.27&&v>=bellTop(u)&&v<=bellBot(u)&&u<bellR(v);
+ const isRobe=(u,v)=>u<.5+.08*clamp((v-.15)/.6);
+ KISS.inBell=inBell;
+ KISS.build=()=>{
+  const G=PAL.gold,RECTS=[],RINGS=[];
+  for(let i=0;i<31;i++){const t=hs(i,5,7);RECTS.push({u:.285+hs(i,1,7)*.19,v:.09+hs(i,2,7)*.64,w:.008+hs(i,3,7)*.03,h:.03+hs(i,4,7)*.1,c:t<.68?0:t<.94?1:2})}
+  for(let i=0;i<51;i++){const u=.51+hs(i,6,7)*.26,v=.17+hs(i,7,7)*.53;RINGS.push({u,v,r:(1.6+hs(i,8,7)*2.6)*cw,c:u<.6&&hs(i,9,7)<.55?BLOOM[[0,2,1,5][i%4]]:null})}
+  const C=new Array(cols*rows);
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    const u=(x+.5)/cols,v=(y+.5)/rows,L=[];
-    // 1 gold: hoja de oro en parches
-    {const p=hs(Math.floor(x/9),Math.floor(y/6),1),k=hs(x,y,3);
-     L.push([S[0]+hs(x,y,2)*2.2,".:;=+%"[Math.floor(k*6)],p>.5?GOLD[1+Math.floor(k*3)]:(k<.6?BROWN[2+Math.floor(k*3)]:GOLD[1]),0])}
-    // 2 meadow: prado que crece hacia arriba
-    const g=ground(u);
-    if(v>g&&u<CLIFF+.01*Math.sin(v*40)){const k=hs(x,y,4),gr=1-(v-g)/(1-g);
-      if(k<.3)L.push([S[1]+gr*2.2,'*@o.'[Math.floor(hs(x,y,6)*4)],BLOOM[Math.floor(hs(x,y,5)*6)],0]);
-      else L.push([S[1]+gr*2.2,'|',GRASS[Math.floor(k*5)],2])}
-    // 3 aura: campana dorada que se vierte desde arriba
-    if(inBell(u,v)){const k=hs(x,y,8),edge=u<.27+1.3/cols||u>bellR(v)-1.3/cols||v<bellTop(u)+.9/rows;
-      L.push([S[2]+2.4*((v-.03)/.77),edge?'|':(k<.6?'|':':'),edge?'#fff1b8':3+Math.floor(k*3),edge?0:1]);
-      // 4 robe: mosaico dorado y bloques
-      if(isRobe(u,v)){L.push([S[3]+hs(x,y,9)*1.2,'o@0o'[Math.floor(hs(x,y,10)*4)],3+Math.floor(hs(x,y,11)*3),1]);
-        for(let i=0;i<RECTS.length;i++){const r=RECTS[i];if(u>r.u&&u<r.u+r.w&&v>r.v&&v<r.v+r.h){L.push([S[3]+.2+i*.07,['█','=','▓'][r.c],['#0e0b07','#a9a9b8','#e9e4d8'][r.c],0]);break}}}
-      // 5 dress: campo crema con anillos
-      else{L.push([S[4]+hs(x,y,12)*1.4,"o.o:"[Math.floor(hs(x,y,13)*4)],['#c9a35a','#d9b86a','#e8c77a'][Math.floor(hs(x,y,14)*3)],0]);
-        const px=u*W,py=v*H;
-        for(let i=0;i<RINGS.length;i++){const o=RINGS[i],dd=Math.hypot(px-o.u*W,py-o.v*H);if(dd<o.r){const at=S[4]+.25+i*.035+dd/o.r*.6;
-          if(dd<o.r*.38&&o.c)L.push([at,'@',o.c,0]);else if(dd>o.r*.55)L.push([at,'0',hs(x,y,15)<.5?'#f2ead6':'#d9c7a0',0]);else L.push([at,'o',o.c||'#8a6a3a',0]);break}}}
-    }
-    // 6 lovers: su cara, sus rulos, su pelo cobrizo
-    const a5=S[5];
-    if(oval(u,v,.545,.135,.105,.045,-.12)&&v>.08){L.push([a5+hs(x,y,16)*1.2,'%&%'[Math.floor(hs(x,y,17)*3)],hs(x,y,18)<.25?'#e9a08d':'#f0cba8',0])}
-    if(oval(u,v,.535,.035,.075,.05)){L.push([a5+.4+hs(x,y,19)*1.2,'@',hs(x,y,20)<.3?'#4f8f44':['#16200f','#22301a','#101409'][Math.floor(hs(x,y,21)*3)],0])}
-    if(oval(u,v,.648,.095,.045,.07)){const k=hs(x,y,22);L.push([a5+.8+hs(x,y,23)*1.2,k<.22?'*':'%',k<.22?['#e5534b','#3d6fe0','#f4f1ea'][Math.floor(hs(x,y,24)*3)]:['#c4622d','#a94f22','#d8783a'][Math.floor(hs(x,y,25)*3)],0])}
-    CELLS[y*cols+x]=L;
+   const u=(x+.5)/cols,v=(y+.5)/rows,L=[];
+   {const p=hs(Math.floor(x/9),Math.floor(y/6),1),k=hs(x,y,3);L.push([S[0]+hs(x,y,2)*2.2,".:;=+%"[Math.floor(k*6)],p>.5?G[1+Math.floor(k*3)]:(k<.6?BROWN[2+Math.floor(k*3)]:G[1]),0])}
+   const g=ground(u);
+   if(v>g&&u<CLIFF+.01*Math.sin(v*40)){const k=hs(x,y,4),gr=1-(v-g)/(1-g);
+    if(k<.3)L.push([S[1]+gr*2.2,'*@o.'[Math.floor(hs(x,y,6)*4)],BLOOM[Math.floor(hs(x,y,5)*6)],0]);else L.push([S[1]+gr*2.2,'|',GRASS[Math.floor(k*5)],2])}
+   if(inBell(u,v)){const k=hs(x,y,8),edge=u<.27+1.3/cols||u>bellR(v)-1.3/cols||v<bellTop(u)+.9/rows;
+    L.push([S[2]+2.4*((v-.03)/.77),edge?'|':(k<.6?'|':':'),edge?'#fff1b8':3+Math.floor(k*3),edge?0:1]);
+    if(isRobe(u,v)){L.push([S[3]+hs(x,y,9)*1.2,'o@0o'[Math.floor(hs(x,y,10)*4)],3+Math.floor(hs(x,y,11)*3),1]);
+     for(let i=0;i<RECTS.length;i++){const r=RECTS[i];if(u>r.u&&u<r.u+r.w&&v>r.v&&v<r.v+r.h){L.push([S[3]+.2+i*.07,['█','=','▓'][r.c],['#0e0b07','#a9a9b8','#e9e4d8'][r.c],0]);break}}}
+    else{L.push([S[4]+hs(x,y,12)*1.4,"o.o:"[Math.floor(hs(x,y,13)*4)],['#c9a35a','#d9b86a','#e8c77a'][Math.floor(hs(x,y,14)*3)],0]);
+     const px=u*W,py=v*H;
+     for(let i=0;i<RINGS.length;i++){const o=RINGS[i],d=Math.hypot(px-o.u*W,py-o.v*H);if(d<o.r){const at=S[4]+.25+i*.035+d/o.r*.6;
+      if(d<o.r*.38&&o.c)L.push([at,'@',o.c,0]);else if(d>o.r*.55)L.push([at,'0',hs(x,y,15)<.5?'#f2ead6':'#d9c7a0',0]);else L.push([at,'o',o.c||'#8a6a3a',0]);break}}}}
+   const a5=S[5];
+   if(oval(u,v,.545,.135,.105,.045,-.12)&&v>.08)L.push([a5+hs(x,y,16)*1.2,'%&%'[Math.floor(hs(x,y,17)*3)],hs(x,y,18)<.25?'#e9a08d':'#f0cba8',0]);
+   if(oval(u,v,.535,.035,.075,.05))L.push([a5+.4+hs(x,y,19)*1.2,'@',hs(x,y,20)<.3?'#4f8f44':['#16200f','#22301a','#101409'][Math.floor(hs(x,y,21)*3)],0]);
+   if(oval(u,v,.648,.095,.045,.07)){const k=hs(x,y,22);L.push([a5+.8+hs(x,y,23)*1.2,k<.22?'*':'%',k<.22?['#e5534b','#3d6fe0','#f4f1ea'][Math.floor(hs(x,y,24)*3)]:['#c4622d','#a94f22','#d8783a'][Math.floor(hs(x,y,25)*3)],0])}
+   C[y*cols+x]=L;
   }
-  // 7 vines: hilos dorados desde sus pies, por el acantilado
   for(let i=0;i<7;i++){const u0=.712+i*.012,len=.285-i*.014;
-    for(let v=.735;v<.735+len;v+=.5/rows){const f=(v-.735)/.285,u=u0-.03*f+.014*f*Math.sin(v*1000/38+i);
-      const x=Math.floor(u*cols),y=Math.floor(v*rows);if(x<0||y<0||x>=cols||y>=rows)continue;
-      CELLS[y*cols+x].push([S[6]+i*.12+(v-.735)/len*1.6,i%2?'(':')',i%3?'#f3d77d':'#e8c25a',0])}}
-}
-function paint(t){
-  cx.fillStyle='#000';cx.fillRect(0,0,W,H);
-  const sweep=t>S[2]+1?((t-S[2]-1)*.38)%2.2-.4:-9;
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    const L=CELLS[y*cols+x];let e=null;
-    for(let i=L.length-1;i>=0;i--)if(t>=L[i][0]){e=L[i];break}
-    if(!e)continue;
-    let c=e[1],col=e[2];
-    if(e[3]===1){const s=Math.sin(t*2.2+x*.45+y*.3);col=GOLD[Math.max(0,Math.min(6,col+Math.round(s)))]}
-    else if(e[3]===2){const s=Math.sin(t*1.8+x*.09+y*.13);c=s>.4?'/':s<-.4?'\\':'|'}
-    const u=(x+.5)/cols,v=(y+.5)/rows;
-    if(sweep>-9&&inBell(u,v)&&Math.abs(u+v*.5-sweep)<.022)col='#fff6c8';
-    cx.fillStyle=col;cx.fillText(c,x*cw,y*ch);
-  }
-  for(let i=0;i<70;i++){const s=Math.sin(t*2+i*1.9);if(s<.45||t<.6)continue;
-    const x=Math.floor(((hs(i,3,1)*cols+t*.8*(hs(i,5,1)-.5))%cols+cols)%cols),y=Math.floor(((hs(i,4,1)*rows-t*.6*hs(i,6,1))%rows+rows)%rows);
-    cx.fillStyle=s>.8?'#ffffff':'#f3d77d';cx.fillText(s>.8?'+':'.',x*cw,y*ch)}
-}
-
-/* ---------- panel de código ---------- */
-const CODE=[
+   for(let v=.735;v<.735+len;v+=.5/rows){const f=(v-.735)/.285,u=u0-.03*f+.014*f*Math.sin(v*1000/38+i),x=Math.floor(u*cols),y=Math.floor(v*rows);
+    if(x<0||y<0||x>=cols||y>=rows)continue;C[y*cols+x].push([S[6]+i*.12+(v-.735)/len*1.6,i%2?'(':')',i%3?'#f3d77d':'#e8c25a',0])}}
+  return C;
+ };
+ KISS.post=(t,u,v,col)=>{const sw=t>S[2]+1?((t-S[2]-1)*.38)%2.2-.4:-9;return sw>-9&&inBell(u,v)&&Math.abs(u+v*.5-sw)<.022?'#fff6c8':col};
+ KISS.meta=t=>{const b=Math.max(0,Math.min(31,Math.floor((t-S[3]-.2)/.07)+1)),r=Math.max(0,Math.min(51,Math.floor((t-S[4]-.25)/.035)+1)),p=n=>String(n).padStart(2,'0');
+  return `blocks ${p(b)}/31 &nbsp;rings ${p(r)}/51 &nbsp;strokes ${t<S[1]?1980:7560}`};
+ KISS.code=[
 `function gold(t){
   // gold leaf goes on flake by flake, in square patches
   each((x,y)=>{
     if(hash(x,y)>t/2.2)return;
     const p=hash(x/9|0,y/6|0), k=hash(x,y);
-    tint(x,y,".:;'+,"[k*6|0], p>.5?LEAF[k*3|0]:BROWN[k*4|0]);
+    tint(x,y,".:;=+%"[k*6|0], p>.5?LEAF[k*3|0]:BROWN[k*4|0]);
   });
   for(let i=0;i<70;i++){            // dust drifts and glints
     const s=Math.sin(T*2+i*1.9);
@@ -337,7 +319,7 @@ const CODE=[
     const top=1000-ease(clamp(t/2.2))*(1000-ground(u));
     if(v<top||u>CLIFF)return;
     const h=hash(x,y), w=Math.sin(T*1.8+u/90+v/130);
-    if(h<.16)return tint(x,y,'*@o.'[h*25|0],BLOOM[h*99%6|0]);
+    if(h<.3)return tint(x,y,'*@o.'[h*13|0],BLOOM[h*99%6|0]);
     tint(x,y,w>.4?'/':w<-.4?'\\\\':'|',GRASS[h*5|0]);
   });
 }`,
@@ -388,8 +370,150 @@ const CODE=[
       tint(X(u),Y(v),i%2?'(':')',GILT);
     }
   }
-}`
-];
+}`];
+}
+
+/* ===== La noche estrellada (Van Gogh, 1889) ===== */
+const STAR={file:'starry_night.js',S:[0,2.6,5.2,7.6,10,12.4,14.8],END:18.4,names:['sky','wind','stars','moon','hills','village','cypress'],LN:[204,216,227,238,249,259,271],pal:'blue',
+ cap:['> "the starry night", vincent van gogh, 1889','> para kata, que es mi cielo · '+fmt(DAYS)+' días · benja'],sparks:false};
+{
+ const S=STAR.S;
+ const SW=[{x:.46,y:.27,r:.2,s:1},{x:.68,y:.33,r:.11,s:-1},{x:.24,y:.36,r:.1,s:1}];
+ const STARS=[[.12,.08,.04],[.31,.11,.034],[.53,.07,.032],[.7,.14,.04],[.8,.36,.034],[.93,.5,.028],[.07,.27,.03],[.57,.47,.03],[.37,.45,.026],[.24,.2,.024],[.62,.23,.022]];
+ const horizon=u=>.56+.035*Math.sin(u*5+1)+.02*Math.sin(u*13);
+ const cyC=v=>.17+.025*Math.sin(v*9),cyW=v=>v<.08?0:.105*Math.pow((v-.08)/.92,.75)*(1+.22*Math.sin(v*38));
+ STAR.build=()=>{
+  const B=PAL.blue,Y=PAL.yel,C=new Array(cols*rows);
+  const HOUSES=[];for(let i=0;i<17;i++){HOUSES.push({u:.3+hs(i,1,5)*.64,v:.79+hs(i,2,5)*.08,w:.03+hs(i,3,5)*.035,h:.025+hs(i,4,5)*.03})}
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+   const u=(x+.5)/cols,v=(y+.5)/rows,L=[];
+   // sky: flujo de pinceladas
+   {let ax=1,ay=.35*Math.sin(u*9+v*4),near=9,sw=0;
+    for(const s of SW){const dx=u-s.x,dy=(v-s.y),d=Math.hypot(dx,dy)+1e-6,w=Math.exp(-((d/s.r)**2)*1.4);ax+=-dy/d*s.s*w*3.2;ay+=dx/d*s.s*w*3.2;if(d/s.r<near){near=d/s.r;sw=d}}
+    const ang=Math.atan2(ay,ax),band=Math.sin(sw*70)>.55&&near<1.1?2:0,k=hs(x,y,3);
+    L.push([S[0]+u*1.6+k*.8,'',2+Math.floor(k*3),3,ang]);
+    if(near<1.15)L.push([S[1]+near*1.8+k*.4,'',Math.min(7,3+band+Math.floor(k*2)+(near<.35?1:0)),3,ang]);}
+   // stars
+   for(let i=0;i<STARS.length;i++){const [sx,sy,sr]=STARS[i],d=Math.hypot(u-sx,(v-sy)*1.035)/sr;
+    if(d<1.6){const at=S[2]+i*.16+d*.35;
+     if(d<.32)L.push([at,'@',5,4,i]);else if(d<.62)L.push([at,'o',3,4,i]);else if(d<1)L.push([at,Math.round(d*10)%2?'O':'o',2,4,i]);else if(Math.abs(d-1.3)<.12)L.push([at+.2,'·',PAL.blue[7],0]);break}}
+   // moon
+   {const d=Math.hypot(u-.86,(v-.12)*1.035);
+    if(d<.105){const at=S[3]+d*8;const inner=d<.058,cut=Math.hypot(u-.835,(v-.1)*1.035)<.05;
+     if(inner&&!cut)L.push([at,'@',['#f7b733','#f2a02a','#ffd45a'][Math.floor(hs(x,y,6)*3)],0]);
+     else if(d>.07)L.push([at,Math.round(d*80)%2?'o':'·',d<.088?'#f0c42e':'#b8c97a',0])}}
+   // hills
+   const hz=horizon(u);
+   if(v>hz&&v<.76){L.push([S[4]+u*1.3+hs(x,y,7)*.4,'',0,3,Math.sin(u*14)*.25]);L[L.length-1][2]=0;L[L.length-1].push('hill')}
+   // village + ground
+   if(v>.74){L.push([S[5]+hs(x,y,8)*.6,'.,'[Math.floor(hs(x,y,9)*2)],['#102238','#16304c','#1d3a5c'][Math.floor(hs(x,y,10)*3)],0])}
+   for(let i=0;i<HOUSES.length;i++){const h=HOUSES[i];if(u>h.u&&u<h.u+h.w&&v>h.v-h.h&&v<h.v){const at=S[5]+.3+i*.1;
+    if(v<h.v-h.h+1.2/rows)L.push([at,'^','#5b78b0',0]);else if(hs(x,y,11)<.22)L.push([at+.4,'▪','#f7d64a',4,i]);else L.push([at,'#','#22355e',0]);break}}
+   if(Math.abs(u-.61)<.018&&v>.7&&v<.86)L.push([S[5]+.2,v<.73?'^':'|',v<.73?'#6d8cc4':'#2b4170',0]);
+   // cypress
+   const cw2=cyW(v);
+   if(Math.abs(u-cyC(v))<cw2){const k=hs(x,y,12);L.push([S[6]+(1-v)*1.8+k*.3,'',['#0e180d','#1a2814','#2a3b1c','#3c3220','#24361c'][Math.floor(k*5)],5])}
+   C[y*cols+x]=L;
+  }
+  return C;
+ };
+ STAR.meta=t=>{const p=n=>String(n).padStart(2,'0'),sw=Math.max(0,Math.min(3,Math.floor((t-S[1])/.8)+1)),st=Math.max(0,Math.min(11,Math.floor((t-S[2])/.16)+1)),w=Math.max(0,Math.min(40,Math.floor((t-S[5]-.7)*14)));
+  return `swirls ${p(sw)}/03 &nbsp;stars ${p(st)}/11 &nbsp;windows ${p(w)}/40`};
+ STAR.code=[
+`function sky(t){
+  // the night is laid down in short strokes that follow the wind
+  each((x,y,u,v)=>{
+    if(u*1.6+hash(x,y)*.8>t)return;
+    let a=Math.atan2(.35*Math.sin(u/110+v/250),1);
+    SWIRLS.forEach(s=>a=bend(a,u,v,s));        // every stroke leans into a swirl
+    tint(x,y,'-\\\\|/'[dir(a+Math.sin(T*.8+x*.1)*.3)],BLUE[hash(x,y)*3|0]);
+  });
+}`,
+`function wind(t){
+  // the big swirl wakes up and turns, pulling the light with it
+  SWIRLS.forEach((s,n)=>{
+    const r=s.r*ease(clamp(t/1.8-n*.3));
+    around(s.x,s.y,r,(x,y,d)=>{
+      const ring=Math.sin(d*70)>.55;
+      tint(x,y,stroke(x,y),ring?BLUE[5]:BLUE[3],1+Math.sin(T*1.5+d*9)*.3);
+    });
+  });
+}`,
+`function stars(t){
+  // eleven stars, each one a little sun wrapped in rings
+  STARS.forEach(([x,y,r],n)=>{
+    const p=ease(clamp(t/.35-n*.45));
+    around(x,y,r*p,(cx,cy,d)=>{
+      tint(cx,cy,d<.32*r?'@':d<.62*r?'o':'O',YELLOW,pulse(T*3+n));
+    });
+  });
+}`,
+`function moon(t){
+  // an orange crescent moon, glowing in the corner
+  around(860,120,105*ease(t),(x,y,d)=>{
+    if(d<58&&!inside(x,y,835,100,50))return tint(x,y,'@',ORANGE);
+    if(d>70)tint(x,y,(d*.8|0)%2?'o':'.',HALO);
+  });
+}`,
+`function hills(t){
+  // blue hills roll under the sky like slow waves
+  each((x,y,u,v)=>{
+    if(v<horizon(u)||v>760||u>t*770)return;
+    tint(x,y,'~',HILLS[(v-horizon(u))/40|0]);
+  });
+}`,
+`function village(t){
+  // a sleepy village: little houses, a church, lights still on
+  HOUSES.forEach((h,n)=>{
+    if(t<.3+n*.1)return;
+    box(h,'#',ROOF,'^');
+    windows(h,'▪',LAMP);                 // someone is still awake
+  });
+  spire(610,700,860);
+}`,
+`function cypress(t){
+  // and the cypress, a dark flame climbing toward the stars
+  for(let v=1000;v>1000-ease(t/1.8)*920;v-=8){
+    const c=170+25*Math.sin(v/111), w=105*((v-80)/920)**.75;
+    for(let u=c-w;u<c+w;u+=6)
+      tint(X(u),Y(v),Math.sin(T*2+u/30+v/50)>0?'(':')',CYPRESS);
+  }
+  return 'te amo';
+}`];
+}
+
+/* ---------- pintar ---------- */
+function build(){
+  W=cv.parentElement.clientWidth; H=Math.round(W*1.035);
+  const d=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*d); cv.height=Math.round(H*d); cv.style.height=H+'px';
+  cx.setTransform(d,0,0,d,0,0);
+  cw=Math.max(5,W/112); cols=Math.ceil(W/cw); fs=cw/.6; ch=fs; rows=Math.ceil(H/ch);
+  cx.font=`700 ${fs}px "JetBrains Mono",ui-monospace,monospace`; cx.textBaseline='top';
+  CELLS=SCN.build();
+}
+function paint(t){
+  cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+  const P=PAL[SCN.pal];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const L=CELLS[y*cols+x];let e=null;
+    for(let i=L.length-1;i>=0;i--)if(t>=L[i][0]){e=L[i];break}
+    if(!e)continue;
+    let c=e[1],col=e[2];const k=e[3];
+    if(k===1){col=PAL.gold[Math.max(0,Math.min(6,col+Math.round(Math.sin(t*2.2+x*.45+y*.3))))]}
+    else if(k===2){const s=Math.sin(t*1.8+x*.09+y*.13);c=s>.4?'/':s<-.4?'\\':'|'}
+    else if(k===3){const a=e[4]+Math.sin(t*.8+x*.1+y*.07)*.3;c=DIRS[(Math.round(a/(Math.PI/4))%8+8)%8];
+      if(e[5]==='hill'){c='~';col=['#26507a','#2f6088','#3a7096','#1f4468'][Math.floor(hs(x,y,13)*4)]}
+      else col=P[Math.max(0,Math.min(7,col+Math.round(Math.sin(t*1.5+x*.21-y*.17))))]}
+    else if(k===4){const s=Math.sin(t*3+e[4]*1.7);if(typeof col==='number')col=PAL.yel[Math.max(0,Math.min(6,col+Math.round(s)))];else if(s<-.6)continue}
+    else if(k===5){c=Math.sin(t*2+x*.2+y*.12)>0?'(':')'}
+    if(SCN.post)col=SCN.post(t,(x+.5)/cols,(y+.5)/rows,col);
+    cx.fillStyle=col;cx.fillText(c,x*cw,y*ch);
+  }
+  if(SCN.sparks)for(let i=0;i<70;i++){const s=Math.sin(t*2+i*1.9);if(s<.45||t<.6)continue;
+    const x=Math.floor(((hs(i,3,1)*cols+t*.8*(hs(i,5,1)-.5))%cols+cols)%cols),y=Math.floor(((hs(i,4,1)*rows-t*.6*hs(i,6,1))%rows+rows)%rows);
+    cx.fillStyle=s>.8?'#ffffff':'#f3d77d';cx.fillText(s>.8?'+':'.',x*cw,y*ch)}
+}
 function hl(line){
   let cm='';const i=line.indexOf('//');if(i>=0){cm=line.slice(i);line=line.slice(0,i)}
   const s=esc(line).replace(/\b(function|const|let|for|if|return)\b/g,'<b class=kw>$1</b>')
@@ -398,143 +522,84 @@ function hl(line){
   return s+(cm?'<b class=cm>'+esc(cm)+'</b>':'');
 }
 let lastSrc='';
-const LN=[112,126,138,149,159,170,181];
 function panel(t){
-  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
-  const n=t>=END?1e9:Math.floor((t-S[k])*110);
-  const html=CODE[k].slice(0,n).split('\n').map((l,i)=>`<span class=ln>${LN[k]+i}</span>${hl(l)}`).join('\n')+'<span class="cursor"></span>';
+  const S=SCN.S;let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const n=t>=SCN.END?1e9:Math.floor((t-S[k])*110);
+  const html=SCN.code[k].slice(0,n).split('\n').map((l,i)=>`<span class=ln>${SCN.LN[k]+i}</span>${hl(l)}`).join('\n')+'<span class="cursor"></span>';
   if(html!==lastSrc){$('src').innerHTML=html;lastSrc=html}
-  $('step').innerHTML=`step ${k+1}/7 &nbsp;${NAMES[k]}() &nbsp;<i>${'■'.repeat(k+1)}${'□'.repeat(6-k)}</i>`;
+  $('step').innerHTML=`step ${k+1}/7 &nbsp;${SCN.names[k]}() &nbsp;<i>${'■'.repeat(k+1)}${'□'.repeat(6-k)}</i>`;
   $('clock').textContent='t '+t.toFixed(2).padStart(5,'0')+'s';
-  const blocks=Math.max(0,Math.min(31,Math.floor((t-S[3]-.2)/.07)+1)),rings=Math.max(0,Math.min(51,Math.floor((t-S[4]-.25)/.035)+1));
-  const strokes=t<S[1]?1980:7560;
-  const pad=(n,l)=>String(n).padStart(l,'0');
-  if(t<END){$('meta').innerHTML=`blocks ${pad(blocks,2)}/31 &nbsp;rings ${pad(rings,2)}/51 &nbsp;strokes ${strokes}`;$('cap').textContent=''}
-  else{const c1='> "the kiss", gustav klimt, 1908',c2='> para kata, 4 años · '+fmt(DAYS)+' días · 62.000 km · benja',n2=Math.floor((t-END)*30);
-    $('meta').textContent=c1.slice(0,n2);$('cap').textContent=n2>c1.length+8?c2.slice(0,n2-c1.length-8):''}
+  if(t<SCN.END){$('meta').innerHTML=SCN.meta(t);$('cap').textContent=''}
+  else{const [c1,c2]=SCN.cap,n2=Math.floor((t-SCN.END)*30);$('meta').textContent=c1.slice(0,n2);$('cap').textContent=n2>c1.length+8?c2.slice(0,n2-c1.length-8):''}
 }
-
-let t0=performance.now(), visible=true, raf=0, last=0;
-function frame(nowt){
-  raf=requestAnimationFrame(frame);
-  const t=(nowt-t0)/1000;
-  const fps=t>END+3?12:24; if(nowt-last<1000/fps)return; last=nowt;
-  if(!visible)return;
-  paint(t);panel(t);
-}
-function boot(){
+let t0=performance.now(),visible=true,raf=0,last=0;
+function frame(nt){raf=requestAnimationFrame(frame);const t=(nt-t0)/1000;const fps=t>SCN.END+3?12:24;if(nt-last<1000/fps)return;last=nt;if(!visible)return;paint(t);panel(t)}
+function play(scene){
+  SCN=scene;$('file').textContent=$('file2').textContent=scene.file;lastSrc='';
+  $('tKiss').setAttribute('aria-pressed',scene===KISS);$('tStar').setAttribute('aria-pressed',scene===STAR);
+  $('tKiss').classList.toggle('alt',scene!==KISS);$('tStar').classList.toggle('alt',scene!==STAR);
+  cv.setAttribute('aria-label',scene===KISS?'El beso de Gustav Klimt armado con caracteres dorados: la pareja abrazada en un manto de oro sobre un prado de flores.':'La noche estrellada de Van Gogh armada con caracteres: cielo con remolinos azules, estrellas amarillas, luna, cerros, un pueblito y un ciprés oscuro.');
   build();
-  if(reduce){const t=END+4;paint(t);panel(t);return}
+  if(reduce){const t=SCN.END+4;paint(t);panel(t);return}
   cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(frame);
 }
 const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting});io.observe(cv);
-const ro=new ResizeObserver(()=>{const w=cv.parentElement.clientWidth;if(W&&Math.abs(w-W)>2){build();if(reduce)paint(END+4)}});ro.observe(cv.parentElement);
-let booted=false;const go=()=>{if(!booted){booted=true;boot()}};
+const ro=new ResizeObserver(()=>{const w=cv.parentElement.clientWidth;if(SCN&&W&&Math.abs(w-W)>2){build();if(reduce)paint(SCN.END+4)}});ro.observe(cv.parentElement);
+let booted=false;const go=()=>{if(!booted){booted=true;play(KISS)}};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
-$('again').addEventListener('click',()=>{if(reduce)return;t0=performance.now();lastSrc=''});
+$('tKiss').addEventListener('click',()=>play(KISS));
+$('tStar').addEventListener('click',()=>play(STAR));
+$('again').addEventListener('click',()=>play(SCN||KISS));
 
 /* ---------- quiz ---------- */
 const Q=[
- {q:'¿Qué fue lo primero que me preguntó por WhatsApp?',o:['Si quería un 7 en la prueba','Cómo se llamaba mi mamá','Mi Instagram','Si me gustaba BTS'],a:1,e:'30-08-2021: "una pregunta, tu mamá cmo se llama" y un NSJDWKKSWLLSWLW. Le respondí "Carolina" doce minutos después.'},
- {q:'¿A quién le dijo su primer "te amo" en este chat?',o:['A mí, obvio','A Jungkook','A Robert','A su mamá'],a:2,e:'"te amo robert", 13-09-2021. Al otro día fue para Edward. Yo tuve que esperar.'},
- {q:'¿En qué mes creía yo que era nuestro aniversario?',o:['Octubre','Diciembre','Septiembre','Nunca me he equivocado'],a:0,e:'Junio 2023: "nuestro aniversario es el 27 de octubre cierto bebé?" y usted: "noviembre amor". Perdón t.t'},
- {q:'¿Quién de los dos ha escrito más veces "te amo"?',o:['Usted','Yo','Empatados','La Carolina'],a:1,e:'Yo con 14.957, usted con 10.401. Pero los suyos valen doble.'},
+ {q:'¿Qué fue lo primero que me preguntaste por WhatsApp?',o:['Si quería un 7 en la prueba','Cómo se llamaba mi mamá','Mi Instagram','Si me gustaba BTS'],a:1,e:'30-08-2021: "una pregunta, tu mamá cmo se llama" y un NSJDWKKSWLLSWLW. Te respondí "Carolina" doce minutos después.'},
+ {q:'¿A quién le dijiste tu primer "te amo" en este chat?',o:['A mí, obvio','A Jungkook','A Robert','A tu mamá'],a:2,e:'"te amo robert", 13-09-2021. Al otro día fue para Edward. Yo tuve que esperar.'},
+ {q:'¿En qué mes creía yo que era nuestro aniversario?',o:['Octubre','Diciembre','Septiembre','Nunca me he equivocado'],a:0,e:'Junio 2023: "nuestro aniversario es el 27 de octubre cierto bebé?" y tú: "noviembre amor". Perdón t.t'},
+ {q:'¿Quién de los dos ha escrito más veces "te amo"?',o:['Tú','Yo','Empatados','La Carolina'],a:1,e:'Yo con 14.957, tú con 10.401. Pero los tuyos valen doble.'},
  {q:'¿Cuántos mensajes nos hemos mandado?',o:['Unos 96 mil','Unos 300 mil','Casi un millón','Más de 5 millones'],a:2,e:'958.469 mensajes. Si los imprimiéramos, no nos cabrían en la casita.'},
- {q:'¿Qué me dijo el día que nos hicimos oficiales?',o:['"Por fin"','"Tú ya eras mi pololo pero no lo sabías"','"Era hora, Benja"','"Ya, pero mañana"'],a:1,e:'28-11-2022. Yo se lo iba a pedir romántico y usted me ganó.'},
+ {q:'¿Qué me dijiste el día que nos hicimos oficiales?',o:['"Por fin"','"Tú ya eras mi pololo pero no lo sabías"','"Era hora, Benja"','"Ya, pero mañana"'],a:1,e:'28-11-2022. Yo te lo iba a pedir romántico y tú me ganaste.'},
  {q:'Aparte de texto, ¿qué es lo que más nos mandamos?',o:['Fotos','Audios','Stickers','Videos'],a:2,e:'65.081 stickers, contra 14.015 fotos y 10.185 audios.'},
  {q:'Más o menos, ¿cuántos kilómetros hemos recorrido para vernos?',o:['Unos 6.000','Unos 20.000','Unos 62.000','Unos 400.000'],a:2,e:'Unos 62.000 km entre los dos: una vuelta y media a la Tierra. Más abajo está el detalle.'},
  {q:'¿A qué hora hablamos más?',o:['En la mañana','A la hora de almuerzo','Entre las 11 de la noche y la medianoche','A las 4 de la tarde'],a:2,e:'85.658 mensajes a las 11 de la noche. Somos de noche, bebé.'}
 ];
 const card=$('qcard');let qi=0,score=0,cur=null;
 function showQ(){
-  if(qi>=Q.length){
-    const msg=score===Q.length?'perfecto. usted me conoce mejor que nadie.':score>=6?'muy bien, mi amor. casi perfecto.':'hmm… vamos a tener que hablar más (¿más?).';
-    card.innerHTML=`<div class="qn">resultado</div><div class="q">${score}/${Q.length} <span class="gold">${'■'.repeat(score)}</span><span class="dim">${'□'.repeat(Q.length-score)}</span></div><p style="margin:0">// ${msg}</p><p style="margin:8px 0 0">premio: un abrazo larguísimo, canjeable en persona. siga bajando: ahora sí, la historia y los números.</p><div class="nav"><span></span><button class="next" id="qa">[ jugar otra vez ]</button></div>`;
-    $('qa').addEventListener('click',()=>{qi=0;score=0;showQ()});cur=null;return;
-  }
+  if(qi>=Q.length){cur=null;
+    const msg=score===Q.length?'¡perfecto! me conoces mejor que nadie 🥹':score>=6?'¡muy bien, mi amor! casi perfecto 💖':'hmm… vamos a tener que hablar más (¿más?) :3';
+    card.innerHTML=`<div class="q">${score} de ${Q.length} 🎀</div><p style="margin:0;font-weight:800">${msg}</p><p style="margin:8px 0 0">premio: un abrazo larguísimo, canjeable en persona. sigue bajando: ahora sí, la historia y los números.</p><div class="nav"><span></span><button class="btn alt" id="qa">jugar otra vez</button></div>`;
+    $('qa').addEventListener('click',()=>{qi=0;score=0;showQ()});if(score>=6)hearts();return}
   const x=Q[qi];cur=x;
-  card.innerHTML=`<div class="qn">pregunta ${qi+1}/${Q.length}</div><div class="q">${esc(x.q)}</div><div class="opts">${x.o.map((t,j)=>`<button class="opt" data-j="${j}"><span class="k">[${j+1}]</span> ${esc(t)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="nav"><span>${score} correctas</span><button class="next" id="nx" hidden>${qi===Q.length-1?'[ ver resultado ]':'[ siguiente → ]'}</button></div>`;
+  card.innerHTML=`<div class="qn">pregunta ${qi+1} de ${Q.length}</div><div class="q">${esc(x.q)}</div><div class="opts">${x.o.map((t,j)=>`<button class="opt" data-j="${j}">${esc(t)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="nav"><span id="sc">${score} correctas</span><button class="btn" id="nx" hidden>${qi===Q.length-1?'ver resultado':'siguiente →'}</button></div>`;
   card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.j)));
 }
 function pick(j){
   const x=cur;if(!x)return;const opts=card.querySelectorAll('.opt');if(opts[0].disabled)return;
-  const ok=j===x.a;if(ok)score++;const sc=card.querySelector('.nav span');if(sc)sc.textContent=score+' correctas';
-  opts.forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('ok')});
-  if(!ok)opts[j].classList.add('no');
-  $('fb').innerHTML=(ok?'<span class=ok>✔ correcto.</span> ':'<span class=no>✘ casi…</span> ')+esc(x.e);
-  const nx=$('nx');nx.hidden=false;nx.focus();nx.addEventListener('click',()=>{qi++;showQ()});
+  const ok=j===x.a;if(ok)score++;$('sc').textContent=score+' correctas';
+  opts.forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('ok')});if(!ok)opts[j].classList.add('no');
+  $('fb').innerHTML=(ok?'<b>¡sí! 💖</b> ':'<b>casi… 🙈</b> ')+esc(x.e);
+  const nx=$('nx');nx.hidden=false;nx.focus({preventScroll:true});nx.addEventListener('click',()=>{qi++;showQ()});
 }
 showQ();
-document.addEventListener('keydown',e=>{
-  if(!cur)return;
-  const r=card.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  const n=+e.key;if(n>=1&&n<=4)pick(n-1);
-});
 
-/* ---------- git log ---------- */
-const LOG=[
- ['5a1c0de','may 2021','La primera conversación','Ninguno de los dos sabía lo que venía.',''],
- ['30a8b21','30 ago 2021','Su primer WhatsApp','Usted me escribió para preguntarme algo muy romántico:','una pregunta · tu mamá · cmo se llama · NSJDWKKSWLLSWLW'],
- ['13e9f07','13 sep 2021','Su primer "te amo" en el chat…','…no fue para mí. Fue para Robert. Al día siguiente, para Edward. Yo esperé mi turno.','te amo robert'],
- ['6dec21a','6 dic 2021','Mi primer "te amo"','Escondido entre una reflexión muy profunda de las 11 de la noche. Era en serio.',''],
- ['23f3137','23 mar 2022','El día que más hablamos','3.137 mensajes en un día. Ya estábamos imaginando vivir juntos.',''],
- ['27b11c0','27 nov 2022','Oficialmente pololos','Yo quería pedírselo de forma romántica, pero usted se me adelantó con la mejor frase:','tu ya eras mi pololo pero no lo sabías'],
- ['27c12d1','27 dic 2022','Nuestro primer mes','Le escribí a las 00:00 en punto: "FELIZ MES, el mejor mes del año".',''],
- ['24f0623','24 jun 2023','fix: el mes del aniversario','Yo juraba que era en octubre. Usted, con paciencia:','noviembre amor'],
- ['8a1f0b0','2023–2026','62.000 km de buses','Terminales, ruta 5 a medianoche y reencuentros que valieron cada hora.',''],
- ['2026a51','nov 2026','Su licenciatura en psicología','Cuatro años viéndola crecer. Qué orgullo más grande, mi psicóloga.',''],
- ['4e7e127','27 nov 2026','4 años','Con kilómetros de por medio, pero acá seguimos. Y vamos por muchos más.','']
+/* ---------- historia ---------- */
+const TL=[
+ ['mayo 2021','la primera conversación','Ninguno de los dos sabía lo que venía.',''],
+ ['30 ago 2021','tu primer WhatsApp','Me escribiste para preguntarme algo muy romántico:','una pregunta · tu mamá · cmo se llama · NSJDWKKSWLLSWLW'],
+ ['13 sep 2021','tu primer "te amo" en el chat…','…no fue para mí. Fue para Robert. Al día siguiente, para Edward. Yo esperé mi turno.','te amo robert'],
+ ['6 dic 2021','mi primer "te amo"','Escondido entre una reflexión muy profunda de las 11 de la noche. Era en serio.',''],
+ ['23 mar 2022','el día que más hablamos','3.137 mensajes en un día. Ya estábamos imaginando vivir juntos.',''],
+ ['27 nov 2022','oficialmente pololos','Yo quería pedírtelo de forma romántica, pero te me adelantaste con la mejor frase:','tu ya eras mi pololo pero no lo sabías'],
+ ['27 dic 2022','nuestro primer mes','Te escribí a las 00:00 en punto: "FELIZ MES, el mejor mes del año".',''],
+ ['24 jun 2023','el día que me equivoqué de mes','Yo juraba que era en octubre. Tú, con paciencia:','noviembre amor'],
+ ['2023 – 2026','62.000 km de buses','Terminales, ruta 5 a medianoche y reencuentros que valieron cada hora.',''],
+ ['nov 2026','tu licenciatura en psicología','Cuatro años viéndote crecer. Qué orgullo más grande, mi psicóloga.',''],
+ ['27 nov 2026','4 años 🎀','Con kilómetros de por medio, pero acá seguimos. Y vamos por muchos más.','']
 ];
-$('log').innerHTML=LOG.map((c,i)=>`<div class="cm"><span class="h">commit ${esc(c[0])}</span>${i===LOG.length-1?' <span class="head">(HEAD -&gt; para-siempre)</span>':''}<div class="d">Date: ${esc(c[1])}</div><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p>${c[4]?`<q>${esc(c[4])}</q>`:''}</div>`).join('');
-
-/* ---------- barras ascii ---------- */
-function bars(){
-  document.querySelectorAll('.br .b').forEach(b=>{const w=Math.max(8,Math.floor(b.clientWidth/7.4));const n=Math.round(w*(+b.dataset.n)/14957);b.textContent='█'.repeat(n)+'░'.repeat(Math.max(0,w-n))});
-  const lb=$('lap');const w=Math.max(12,Math.floor(lb.clientWidth/7.4));const inner=w-2,n=Math.round(inner*1.55/2);lb.textContent='['+'█'.repeat(n)+'░'.repeat(Math.max(0,inner-n))+']';
-}
-bars();const bro=new ResizeObserver(bars);bro.observe($('kilometros'));
-
-/* ---------- órbita ascii ---------- */
-const orb=$('orbit');
-function orbit(t){
-  const Wc=34,Hc=13,cxx=17,cyy=6,g=[];
-  for(let y=0;y<Hc;y++){const row=[];for(let x=0;x<Wc;x++){
-    const dx=(x-cxx)/2,dy=y-cyy,d=Math.hypot(dx,dy);
-    if(d<3.6){row.push(hs(Math.floor(x+t*2),y,3)>.62?'<span class=l>#</span>':'<span class=e>o</span>')}
-    else if(Math.abs(d-5.6)<.5)row.push('·');
-    else row.push(' ');
-  }g.push(row)}
-  const a=t*.9,hx=Math.round(cxx+Math.cos(a)*5.6*2),hy=Math.round(cyy+Math.sin(a)*5.6);
-  if(hy>=0&&hy<Hc&&hx>=0&&hx<Wc)g[hy][hx]='<span class=h>♥</span>';
-  orb.innerHTML=g.map(r=>r.join('')).join('\n');
-}
-orbit(0);
-if(!reduce){let ot=0;setInterval(()=>{const r=orb.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){ot+=.12;orbit(ot)}},120)}
+$('tl').innerHTML=TL.map(c=>`<li><time>${esc(c[0])}</time><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p>${c[3]?`<q>${esc(c[3])}</q>`:''}</li>`).join('');
 
 /* ---------- carta ---------- */
-const CARTA=`Mi Kata, mi amor:
-
-Usted no sabe lo chistoso que es leer cómo empezamos. Un "tu mamá cmo se llama" y un teclazo, y de ahí no paramos más. Casi un millón de mensajes después, todavía me pongo contento cada vez que me sale su nombre en la pantalla.
-
-Cuatro años, amor. En este tiempo la vi crecer muchísimo: la vi estudiar, cansarse, levantarse otra vez y terminar su licenciatura con unas notas que me tienen orgulloso hasta hoy. Y entremedio, casi 62.000 kilómetros de buses para vernos, que volvería a recorrer todos. La vi reírse con mis tonteras, aguantarme los stickers y corregirme cuando me equivoqué de mes (nunca más, lo juro).
-
-También sé que no todo ha sido fácil, sobre todo este año, y que la distancia pesa. Por eso quiero que esto no sea solo un regalo bonito: quiero que sea un recordatorio de que la elijo a usted, todos los días, y que quiero seguir demostrándoselo con hechos.
-
-Le debo una petición de pololeo romántica, así que aquí va, con cuatro años de atraso: ¿quiere seguir siendo mi polola? Yo ya sé que sí. Usted ya era mi polola, aunque no lo sabía ^^
-
-Gracias por cada buenos días, por cada audio, por cada "te amo" a las tres de la mañana. Sueño con el día en que ya no tengamos que despedirnos, con nuestra casita y todo lo que viene.
-
-Feliz aniversario, mi vida. Te amo con todo mi corazón.
-`;
-const SIG='<span class=sig>— su Benja 🌷</span>';
-$('openl').addEventListener('click',()=>{
-  $('openl').hidden=true;const el=$('letter');
-  if(reduce){el.textContent=CARTA;el.insertAdjacentHTML('beforeend',SIG);return}
-  let i=0;const tick=setInterval(()=>{i+=4;
-    if(i>=CARTA.length){clearInterval(tick);el.textContent=CARTA;el.insertAdjacentHTML('beforeend',SIG);return}
-    el.textContent=CARTA.slice(0,i);el.insertAdjacentHTML('beforeend','<span class="cursor"></span>')},16);
-  el.addEventListener('click',()=>{i=CARTA.length},{once:true});
-});
+$('openl').addEventListener('click',()=>{$('openl').style.display='none';$('letter').style.display='block';hearts()});
 }
 </script>
 </body>
