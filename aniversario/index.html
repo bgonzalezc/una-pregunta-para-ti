@@ -4,300 +4,530 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestros 4 años</title>
-<meta name="claude:search" content="Una página de aniversario hecha como regalo: una portada con un tulipán ilustrado, un contador de días juntos, un quiz de preguntas, una línea de tiempo de la relación, números curiosos sacados del chat, los kilómetros recorridos para verse con un globo terráqueo animado y una carta que se abre al final. Tonos rosa y vino, letra a mano para la carta. Parecida a una tarjeta o carta de amor digital.">
+<meta name="claude:search" content="Una página de aniversario con estética de terminal: arte generativo hecho de caracteres en hoja de oro estilo Klimt, con una pareja abrazada, un prado de flores y tulipanes, mientras un panel de código se escribe paso a paso. Debajo, un contador de días, un quiz interactivo, la historia de la relación como un registro de commits, números del chat, los kilómetros recorridos para verse y una carta que se escribe sola. Parecido a una consola de programación o a arte ASCII animado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tierna, íntima, con humor de chat; pocas palabras y mucho aire
-   IDEA: una carta sellada con un tulipán (su 🌷 del contacto), que se abre por partes
-   PICTURE: un tulipán grande dibujado en SVG, que se repite pequeño como sello
-   COLOUR and TYPE: fondo rosa tulipán, vino profundo, verde hoja de acento; Fraunces + Nunito, Caveat para la carta
-   LAYOUT: una sola columna centrada como un papel, bandas a todo el ancho que alternan rosa y vino */
-:root{color-scheme:light dark;--bg:light-dark(#fbe3e8,#1f0d16);--paper:light-dark(#fff6f8,#2b1420);--ink:light-dark(#3a0f22,#fbe3e8);--soft:light-dark(#7d4a5e,#d7a9ba);--wine:light-dark(#8e1b45,#f07ea3);--deep:light-dark(#5c0f2e,#140810);--leaf:light-dark(#3f7d4e,#7cc490);--line:light-dark(#f0c3cf,#4a2534)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: íntima pero con humor de programador; una terminal que en vez de errores imprime cariño
+   IDEA: un script que "pinta" a los dos en hoja de oro, carácter por carácter, como un Klimt en ASCII
+   PICTURE: canvas de caracteres dorados: parches de oro, prado de flores, campana dorada, los dos, tulipanes
+   COLOUR and TYPE: negro cálido, oro, verde prado, rosa tulipán; todo en JetBrains Mono
+   LAYOUT: una columna de terminal de 760px; cada sección es un comando y su salida */
+:root{color-scheme:dark;--bg:#0c0906;--panel:#130e09;--line:#2a2013;--ink:#eadfc6;--dim:#8b7a5c;--gold:#f0c75e;--gold2:#b8892f;--green:#8cc46f;--pink:#ff8fb1;--red:#e9665e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h2{font-size:clamp(30px,5vw,44px)}
-.band{padding:clamp(40px,7vw,88px) max(5vw,18px)}
-.wrap{max-width:760px;margin:0 auto}
-.lead{color:var(--soft);max-width:60ch}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
+.band{padding:clamp(34px,6vw,64px) 0}
+.cmd{color:var(--ink);margin:0 0 16px;font-weight:600;overflow-wrap:anywhere}
+.pr{color:var(--green)}.dim{color:var(--dim)}.gold{color:var(--gold)}.pink{color:var(--pink)}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0 0 6px;color:var(--gold);font-weight:700;text-wrap:balance}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.cover{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 18px 56px;position:relative}
-.cover h1{font-size:clamp(44px,9vw,84px);margin-top:10px}
-.cover .date{font-family:Caveat,cursive;font-size:28px;color:var(--wine)}
-.tulip{width:min(78vw,340px);height:auto;display:block;margin:0 auto;animation:sway 6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes sway{50%{transform:rotate(2.5deg)}}
-.open{margin-top:22px;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-weight:700;min-height:48px;box-shadow:0 8px 24px -10px var(--wine)}
-.hint{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+.term{max-width:760px;margin:0 auto;background:#0a0705;border-inline:1px solid var(--line);min-height:100svh;display:flex;flex-direction:column}
+.thead{padding:14px 16px 10px;font-size:13px;line-height:1.5}
+.thead .top{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font-weight:700}
+.thead .top span:last-child{color:var(--dim);font-weight:400;white-space:nowrap}
+.thead .meta{color:var(--dim);overflow-wrap:anywhere}
+.thead .cap{color:var(--gold);min-height:1.5em}
+.stage{position:relative;background:#000}
+#art{display:block;width:100%}
+.code{border-top:1px solid var(--line);padding:12px 16px 18px;font-size:12px;line-height:1.6;flex:1;min-height:210px}
+.code .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.code .bar b{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.code .bar span{color:var(--dim);white-space:nowrap}
+.code .bar i{font-style:normal;color:var(--gold);letter-spacing:1px}
+#src{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9ccb0;font:inherit}
+#src .ln{color:#4d4232;display:inline-block;width:3.2em;user-select:none}
+#src .kw{color:#e58ab0;font-weight:400}#src .fn{color:#f4d27a;font-weight:400}#src .nu{color:#f0b25e;font-weight:400}#src .cm{color:#7a6b55;font-weight:400}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.again{background:none;border:1px solid var(--line);color:var(--dim);padding:6px 12px;border-radius:6px;min-height:36px;font-size:12px}
+.again:hover{color:var(--gold);border-color:var(--gold2)}
+.scrollhint{text-align:center;color:var(--dim);font-size:12px;padding:10px 0 16px}
 </style>
-<header class="cover">
-  <div>
-    <svg class="tulip" viewBox="0 0 300 380" aria-hidden="true">
-      <defs>
-        <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7aa2"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
-        <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9dbb"/><stop offset="1" stop-color="#d63370"/></linearGradient>
-        <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fbf7f"/><stop offset="1" stop-color="#2f6b3f"/></linearGradient>
-      </defs>
-      <ellipse cx="150" cy="366" rx="80" ry="9" fill="#000" opacity=".08"/>
-      <path d="M150 360 C148 290 152 230 150 168" stroke="#3f7d4e" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <path d="M150 330 C100 300 70 250 78 200 C112 232 140 270 150 320Z" fill="url(#lf)"/>
-      <path d="M152 300 C196 280 226 240 222 196 C192 220 162 250 152 292Z" fill="url(#lf)" opacity=".9"/>
-      <path d="M150 180 C100 178 84 120 96 64 C116 92 132 104 150 108Z" fill="url(#p1)"/>
-      <path d="M150 180 C200 178 216 120 204 64 C184 92 168 104 150 108Z" fill="url(#p1)"/>
-      <path d="M150 182 C118 168 112 100 150 40 C188 100 182 168 150 182Z" fill="url(#p2)"/>
-      <path d="M150 52 C138 80 134 120 142 160" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
-    </svg>
-    <div class="date">27 · 11 · 2022 — 27 · 11 · 2026</div>
-    <h1>Feliz 4 años,<br>mi Kata</h1>
-    <p class="lead" style="margin:0 auto">Le hice esto con casi un millón de mensajes nuestros.</p>
-    <button class="open" id="go">Abrir mi regalo</button>
-    <span class="hint">Baje despacito, hay sorpresas en el camino ^^</span>
+<header class="term" id="inicio">
+  <div class="thead">
+    <div class="top"><span>~/nosotros $ node aniversario.js</span><span id="clock">t 00.0s</span></div>
+    <div class="meta" id="meta">días 0 · mensajes 0 · km 0</div>
+    <div class="cap" id="cap"></div>
   </div>
+  <div class="stage"><canvas id="art" role="img" aria-label="Arte dorado hecho de caracteres: dos personas abrazadas dentro de una campana de oro, sobre un prado de flores con tulipanes rosados."></canvas></div>
+  <div class="code">
+    <div class="bar"><b>aniversario.js</b><span id="step">paso 0/7</span></div>
+    <pre id="src"></pre>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="dim" style="font-size:12px">para kata, con 958.469 mensajes de cariño</span><button class="again" id="again">[ ↻ repetir ]</button></div>
+  </div>
+  <div class="scrollhint">↓ baje despacito, la terminal sigue ↓</div>
 </header>
 
 <style>
-.count{background:var(--deep);color:#fbe3e8;text-align:center}
-.count .lead{color:#e6b3c4;margin:0 auto}
-.big{font-family:Fraunces,Georgia,serif;font-size:clamp(64px,16vw,140px);line-height:1;color:#ff9dbb;font-weight:600}
-.sub{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:22px;font-size:16px;color:#e6b3c4}
-.sub b{display:block;font-family:Fraunces,serif;font-size:30px;color:#fff}
+.up{font-size:clamp(56px,15vw,120px);line-height:1;color:var(--gold);font-weight:700;margin:8px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 24px;margin-top:16px}
+.kv div{display:flex;gap:8px;border-bottom:1px dotted var(--line);padding:6px 0}
+.kv span:first-child{color:var(--dim);flex:1}
+.kv span:last-child{color:var(--ink);font-weight:700;white-space:nowrap}
 </style>
-<section class="band count" id="contador">
+<section class="band" id="contador">
   <div class="wrap">
-    <p class="lead">Llevamos oficialmente juntos</p>
-    <div class="big" id="days">—</div>
-    <p class="lead">días. Y cada uno lo elegiría otra vez.</p>
-    <div class="sub">
-      <span><b id="weeks">—</b>semanas</span>
-      <span><b id="months">—</b>meses cumplidos</span>
-      <span><b id="known">—</b>días desde su primer WhatsApp</span>
+    <p class="cmd"><span class="pr">~/nosotros $</span> uptime --desde 27-11-2022</p>
+    <p class="dim" style="margin:0">juntos oficialmente hace</p>
+    <div class="up" id="days">—</div>
+    <p style="margin:0">días. <span class="dim">// y cada uno lo elegiría otra vez</span></p>
+    <div class="kv">
+      <div><span>semanas</span><span id="weeks">—</span></div>
+      <div><span>meses cumplidos</span><span id="months">—</span></div>
+      <div><span>desde su primer wsp</span><span id="known">—</span></div>
     </div>
   </div>
 </section>
 
 <style>
-.quiz{background:var(--deep);color:#fbe3e8}
-.quiz .lead{color:#e6b3c4}
-.card{background:#ffffff10;border:1px solid #ffffff22;border-radius:22px;padding:clamp(18px,4vw,30px);margin-top:24px}
-.qn{font-size:14px;color:#e6b3c4}
-.q{font-family:Fraunces,serif;font-size:clamp(22px,4vw,28px);line-height:1.2;margin:6px 0 18px}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;background:#ffffff14;color:#fff;border:1px solid #ffffff2a;border-radius:14px;padding:12px 16px;min-height:48px}
-.opt:hover{background:#ffffff22}
-.opt.ok{background:#3f7d4e;border-color:#7cc490}
-.opt.no{background:#8e1b45;border-color:#f07ea3}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:clamp(16px,4vw,26px);margin-top:18px}
+.qn{color:var(--dim);font-size:13px}
+.q{font-size:clamp(17px,3.4vw,20px);line-height:1.4;color:var(--ink);font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--gold2);color:var(--gold)}
+.opt .k{color:var(--gold)}
+.opt.ok{border-color:var(--green);color:var(--green)}
+.opt.no{border-color:var(--red);color:var(--red)}
 .opt:disabled{cursor:default}
-.fb{margin:16px 0 0;min-height:1.6em}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
-.next{background:#ff9dbb;color:#3a0f22;border:0;border-radius:999px;padding:12px 24px;font-weight:700;min-height:46px}
+.fb{margin:14px 0 0;min-height:1.6em}
+.fb .ok{color:var(--green)}.fb .no{color:var(--red)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--dim);font-size:13px}
+.next{background:var(--gold);color:#1a1206;border:0;border-radius:8px;padding:10px 18px;font-weight:700;min-height:44px}
 .next[hidden]{display:none}
 </style>
-<section class="band quiz" id="quiz">
+<section class="band" id="quiz">
   <div class="wrap">
+    <p class="cmd"><span class="pr">~/nosotros $</span> ./quiz --cuanto-me-conoces</p>
     <h2>¿Cuánto nos conoce?</h2>
-    <p class="lead">Nueve preguntitas sobre nosotros, antes de que vea las respuestas más abajo. Sin trampa, ah.</p>
-    <div class="card" id="qcard" aria-live="polite"></div>
+    <p class="dim" style="margin:0">// nueve preguntitas, antes de que vea las respuestas más abajo. sin trampa, ah.</p>
+    <div class="box" id="qcard" aria-live="polite"></div>
   </div>
 </section>
 
 <style>
-.tl{list-style:none;margin:28px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.tl li{position:relative;padding:0 0 30px 44px}
-.tl li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--wine)}
-.tl time{font-weight:700;color:var(--wine);font-size:15px;white-space:nowrap}
-.tl h3{font-family:Fraunces,serif;font-size:22px;margin:2px 0 4px;font-weight:600}
-.tl p{margin:0;color:var(--soft)}
-.bubble{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 14px;margin-top:8px;color:var(--ink);font-size:15px}
+.log{margin-top:18px}
+.cm{padding:16px 0;border-bottom:1px dashed var(--line)}
+.cm .h{color:var(--gold)}
+.cm .d{color:var(--dim);font-size:13px}
+.cm h3{font-size:17px;margin:8px 0 4px;color:var(--ink)}
+.cm p{margin:0;color:#cbbd9f}
+.cm q{display:block;margin-top:8px;color:var(--pink);quotes:none;padding-left:14px;border-left:2px solid var(--pink)}
+.cm q::before{content:"> ";color:var(--dim)}
+.head{color:var(--green)}
 </style>
 <section class="band" id="historia">
   <div class="wrap">
-    <h2>Nuestra historia, en el chat</h2>
-    <p class="lead">Todo esto pasó de verdad. Lo tengo por escrito KSJSKSKS.</p>
-    <ol class="tl">
-      <li><time>Mayo 2021</time><h3>La primera conversación</h3><p>Ninguno de los dos sabía lo que venía.</p></li>
-      <li><time>30 ago 2021</time><h3>Su primer WhatsApp</h3><p>Usted me escribió para preguntarme algo muy romántico:</p><span class="bubble">una pregunta · tu mamá · cmo se llama · NSJDWKKSWLLSWLW</span></li>
-      <li><time>13 sep 2021</time><h3>Su primer "te amo" en el chat…</h3><p>…no fue para mí. Fue para Robert. Al día siguiente, para Edward. Yo esperé mi turno.</p><span class="bubble">te amo robert</span></li>
-      <li><time>6 dic 2021</time><h3>Mi primer "te amo"</h3><p>Escondido entre una reflexión muy profunda de las 11 de la noche. Era en serio.</p></li>
-      <li><time>23 mar 2022</time><h3>El día que más hablamos</h3><p>3.137 mensajes en un día. Ya estábamos imaginando vivir juntos.</p></li>
-      <li><time>27 nov 2022</time><h3>Oficialmente pololos</h3><p>Yo quería pedírselo de forma romántica, pero usted se me adelantó con la mejor frase:</p><span class="bubble">tu ya eras mi pololo pero no lo sabías</span></li>
-      <li><time>27 dic 2022</time><h3>Nuestro primer mes</h3><p>Le escribí a las 00:00 en punto: "FELIZ MES, el mejor mes del año".</p></li>
-      <li><time>24 jun 2023</time><h3>El día que me equivoqué de mes</h3><p>Yo juraba que era en octubre. Usted, con paciencia: "noviembre amor". Nunca más se me olvida.</p></li>
-      <li><time>2026</time><h3>Su licenciatura</h3><p>Cuatro años viéndola crecer. Qué orgullo más grande, mi psicóloga.</p></li>
-      <li><time>27 nov 2026</time><h3>4 años</h3><p>Con kilómetros de por medio, pero acá seguimos. Y vamos por muchos más.</p></li>
-    </ol>
+    <p class="cmd"><span class="pr">~/nosotros $</span> git log --reverse --nosotros</p>
+    <h2>Nuestra historia, en commits</h2>
+    <p class="dim" style="margin:0">// todo esto pasó de verdad. lo tengo por escrito KSJSKSKS</p>
+    <div class="log" id="log"></div>
   </div>
 </section>
 
 <style>
-.nums{background:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:28px}
-.n{background:var(--bg);border-radius:20px;padding:20px}
-.n b{display:block;font-family:Fraunces,serif;font-size:clamp(32px,6vw,44px);line-height:1.05;color:var(--wine)}
-.n span{color:var(--soft);font-size:15px}
-.duel{margin-top:28px;background:var(--bg);border-radius:20px;padding:22px}
-.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.6em;align-items:center;gap:10px;margin-top:10px;font-size:15px}
-.bar{height:22px;border-radius:999px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--wine);border-radius:999px}
-.bar i.k{background:var(--leaf)}
-.row .v{text-align:right;font-weight:700;white-space:nowrap}
+.stats{margin-top:18px}
+.bars{margin-top:22px}
+.bars .t{color:var(--gold);font-weight:700;margin-bottom:6px}
+.br{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:10px;font-size:13px;align-items:center}
+.br .b{white-space:nowrap;overflow:hidden;color:var(--gold);letter-spacing:-1px}
+.br .b.k{color:var(--green)}
+.br span:last-child{text-align:right;white-space:nowrap}
 </style>
-<section class="band nums" id="numeros">
+<section class="band" id="numeros">
   <div class="wrap">
+    <p class="cmd"><span class="pr">~/nosotros $</span> stats chat_mi_amor.txt</p>
     <h2>Nosotros en números</h2>
-    <p class="lead">Desde el 30 de agosto de 2021 hasta hoy, según nuestro chat.</p>
-    <div class="grid">
-      <div class="n"><b>958.469</b><span>mensajes entre los dos</span></div>
-      <div class="n"><b>25.358</b><span>veces que nos dijimos "te amo"</span></div>
-      <div class="n"><b>65.081</b><span>stickers (sí, muchos son míos)</span></div>
-      <div class="n"><b>10.185</b><span>audios</span></div>
-      <div class="n"><b>194</b><span>días seguidos sin dejar de hablarnos</span></div>
-      <div class="n"><b>1 de 5</b><span>mensajes enviados entre medianoche y las 5 am</span></div>
+    <p class="dim" style="margin:0">// del 30-08-2021 a hoy</p>
+    <div class="kv stats">
+      <div><span>mensajes</span><span>958.469</span></div>
+      <div><span>"te amo"</span><span>25.358</span></div>
+      <div><span>stickers</span><span>65.081</span></div>
+      <div><span>audios</span><span>10.185</span></div>
+      <div><span>fotos</span><span>14.015</span></div>
+      <div><span>"^^"</span><span>18.952</span></div>
+      <div><span>días seguidos hablando</span><span>194</span></div>
+      <div><span>día récord (23-03-22)</span><span>3.137 msj</span></div>
+      <div><span>hora favorita</span><span>23:00</span></div>
+      <div><span>msj después de las 00</span><span>1 de 5</span></div>
     </div>
-    <div class="duel">
-      <strong>¿Quién lo dice más?</strong>
-      <div class="row"><span>"te amo"</span><div class="bar"><i style="width:100%"></i></div><span class="v">Benja 14.957</span></div>
-      <div class="row"><span></span><div class="bar"><i class="k" style="width:70%"></i></div><span class="v">Kata 10.401</span></div>
-      <div class="row"><span>"bebé"</span><div class="bar"><i style="width:100%"></i></div><span class="v">Benja 17.755</span></div>
-      <div class="row"><span></span><div class="bar"><i class="k" style="width:61%"></i></div><span class="v">Kata 10.867</span></div>
-      <div class="row"><span>"buenos días"</span><div class="bar"><i style="width:64%"></i></div><span class="v">Benja 324</span></div>
-      <div class="row"><span></span><div class="bar"><i class="k" style="width:100%"></i></div><span class="v">Kata 505</span></div>
-      <p class="lead" style="margin:14px 0 0;font-size:15px">Yo gano en "te amo". Usted gana en despertarme bonito.</p>
+    <div class="bars">
+      <div class="t">"te amo" --por-persona</div>
+      <div class="br"><span>benja</span><span class="b" data-n="14957"></span><span>14.957</span></div>
+      <div class="br"><span>kata</span><span class="b k" data-n="10401"></span><span>10.401</span></div>
+      <p class="dim" style="margin:10px 0 0;font-size:13px">// yo gano en "te amo". usted gana en despertarme bonito: 505 buenos días contra mis 324.</p>
     </div>
   </div>
 </section>
 
 <style>
-.km{background:var(--deep);color:#fbe3e8}
-.km .lead{color:#e6b3c4}
-.kmtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;align-items:center;margin-top:20px}
-.kmbig{font-family:Fraunces,Georgia,serif;font-size:clamp(52px,12vw,104px);line-height:1;color:#ff9dbb;font-weight:600;white-space:nowrap}
-.earth{width:100%;height:auto;max-width:220px;justify-self:center}
-.earth .orbit{animation:spin 18s linear infinite;transform-origin:110px 110px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.km .n{background:#ffffff10}.km .n span{color:#e6b3c4}
-.km small{display:block;margin-top:18px;color:#e6b3c4;font-size:14px}
-@media(max-width:600px){.kmtop{grid-template-columns:1fr}.earth{max-width:170px}}
+.kmbig{font-size:clamp(48px,13vw,104px);line-height:1;color:var(--gold);font-weight:700;margin:10px 0 6px;white-space:nowrap}
+.earthbar{margin-top:16px;font-size:13px}
+.earthbar .b{color:var(--gold);white-space:nowrap;overflow:hidden;display:block;letter-spacing:-1px}
+.orbit{white-space:pre;color:var(--gold2);font:13px/1.15 "JetBrains Mono",ui-monospace,monospace;margin:18px 0 0;overflow:hidden}
+.orbit .e{color:#4b8fb8}.orbit .l{color:var(--green)}.orbit .h{color:var(--pink)}
 </style>
-<section class="band km" id="kilometros">
+<section class="band" id="kilometros">
   <div class="wrap">
+    <p class="cmd"><span class="pr">~/nosotros $</span> km --total --los-dos</p>
     <h2>Kilómetros por amor</h2>
-    <p class="lead">Desde que usted se fue a Chillán, entre buses, terminales y Airbnbs, hemos recorrido para vernos más o menos:</p>
-    <div class="kmtop">
-      <div><div class="kmbig">62.000 km</div><p class="lead" style="margin:10px 0 0">Es como darle <b style="color:#fff">una vuelta y media a la Tierra</b>, solo para darnos un abrazo.</p></div>
-      <svg class="earth" viewBox="0 0 220 220" aria-hidden="true">
-        <circle cx="110" cy="110" r="70" fill="#2f6b8f"/>
-        <path d="M70 80c14-12 34-10 40 2s-6 22 6 30 22 2 26 16-14 26-30 22-16-18-30-20-24-8-24-22 4-20 12-28z" fill="#5fae6e"/>
-        <path d="M138 66c10 2 20 10 22 20s-8 8-14 4-14-14-8-24z" fill="#5fae6e"/>
-        <circle cx="110" cy="110" r="70" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
-        <g class="orbit"><circle cx="110" cy="110" r="100" fill="none" stroke="#ff9dbb" stroke-width="2" stroke-dasharray="4 7"/><circle cx="110" cy="10" r="10" fill="#ff9dbb"/><text x="110" y="14.5" text-anchor="middle" font-size="12" fill="#5c0f2e">♥</text></g>
-      </svg>
+    <p class="dim" style="margin:0">// desde que usted se fue a chillán: buses, terminales y airbnbs, sumados</p>
+    <div class="kmbig">62.000 km</div>
+    <p style="margin:0">≈ <span class="gold">una vuelta y media a la Tierra</span>, solo para darnos un abrazo.</p>
+    <div class="earthbar"><span class="dim">vueltas a la tierra</span><span class="b" id="lap"></span><span class="dim">1,55 × 40.075 km</span></div>
+    <pre class="orbit" id="orbit" aria-hidden="true"></pre>
+    <div class="kv">
+      <div><span>reencuentros</span><span>+80</span></div>
+      <div><span>escapadas juntos</span><span>~9</span></div>
+      <div><span>horas de bus (los dos)</span><span>~825 h</span></div>
+      <div><span>santiago ↔ chillán</span><span>~400 km</span></div>
     </div>
-    <div class="grid">
-      <div class="n"><b style="color:#ff9dbb">+80</b><span>reencuentros entre Santiago y Chillán</span></div>
-      <div class="n"><b style="color:#ffd28a">~9</b><span>escapadas juntos: Algarrobo, Viña, la zona de Conce y varios Airbnb… y mañana, otra más</span></div>
-      <div class="n"><b style="color:#7cc490">~825 h</b><span>de bus entre los dos: casi 35 días seguidos de ruta 5</span></div>
-      <div class="n"><b style="color:#ff9dbb">~400 km</b><span>entre Santiago y Chillán, cada vez</span></div>
-    </div>
-    <small>Estimación sacada del chat, sumando los viajes de los dos. Cada kilómetro valió la pena.</small>
+    <p class="dim" style="margin:14px 0 0;font-size:13px">// algarrobo, viña, la zona de conce y varios airbnb… y hoy, otro más. estimación sacada del chat. cada kilómetro valió la pena.</p>
   </div>
 </section>
 
 <style>
-.letter-band{text-align:center}
-.env{position:relative;max-width:640px;margin:26px auto 0}
-.seal{background:none;border:0;padding:0;display:block;margin:0 auto}
-.seal svg{width:120px;height:120px;filter:drop-shadow(0 10px 18px rgba(142,27,69,.35))}
-.paper{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,5vw,48px);text-align:left;font-family:Caveat,cursive;font-size:clamp(22px,3.6vw,26px);line-height:1.45;box-shadow:0 30px 60px -30px rgba(92,15,46,.45);transform-origin:top;animation:unfold .8s ease-out}
-.paper p{margin:0 0 .8em}
-.paper .sig{text-align:right;color:var(--wine);font-size:1.2em}
-@keyframes unfold{from{opacity:0;transform:scaleY(.6)}}
+.openl{background:transparent;color:var(--gold);border:1px dashed var(--gold2);border-radius:8px;padding:14px 18px;min-height:48px;margin-top:18px;width:100%;text-align:left}
+.openl:hover{background:#f0c75e10}
+.letter{white-space:pre-wrap;margin-top:18px;font-size:15.5px;line-height:1.8;color:var(--ink);min-height:1em}
+.letter .sig{color:var(--pink)}
 </style>
-<section class="band letter-band" id="carta">
+<section class="band" id="carta">
   <div class="wrap">
+    <p class="cmd"><span class="pr">~/nosotros $</span> cat carta_para_kata.txt</p>
     <h2>Y por último, una carta</h2>
-    <p class="lead" style="margin:0 auto">Toque el sello para abrirla.</p>
-    <div class="env">
-      <button class="seal" id="seal" aria-label="Abrir la carta">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#8e1b45"/><circle cx="60" cy="60" r="44" fill="none" stroke="#ff9dbb" stroke-width="2" stroke-dasharray="4 5"/><path d="M60 88 C59 76 61 66 60 56" stroke="#7cc490" stroke-width="3" fill="none"/><path d="M60 60 C44 58 40 42 44 30 C50 38 55 40 60 41Z M60 60 C76 58 80 42 76 30 C70 38 65 40 60 41Z" fill="#ff9dbb"/><path d="M60 61 C50 56 49 38 60 24 C71 38 70 56 60 61Z" fill="#ffc2d4"/></svg>
-      </button>
-      <div class="paper" id="paper" hidden>
-        <p>Mi Kata, mi amor:</p>
-        <p>Usted no sabe lo chistoso que es leer cómo empezamos. Un "tu mamá cmo se llama" y un teclazo, y de ahí no paramos más. Casi un millón de mensajes después, todavía me pongo contento cada vez que me sale su nombre en la pantalla.</p>
-        <p>Cuatro años, amor. En este tiempo la vi crecer muchísimo: la vi estudiar, cansarse, levantarse otra vez y terminar su licenciatura con unas notas que me tienen orgulloso hasta hoy. Y entremedio, casi 62.000 kilómetros de buses para vernos, que volvería a recorrer todos. La vi reírse con mis tonteras, aguantarme los stickers y corregirme cuando me equivoqué de mes (nunca más, lo juro).</p>
-        <p>También sé que no todo ha sido fácil, sobre todo este año, y que la distancia pesa. Por eso quiero que esto no sea solo un regalo bonito: quiero que sea un recordatorio de que la elijo a usted, todos los días, y que quiero seguir demostrándoselo con hechos.</p>
-        <p>Le debo una petición de pololeo romántica, así que aquí va, con cuatro años de atraso: ¿quiere seguir siendo mi polola? Yo ya sé que sí. Usted ya era mi polola, aunque no lo sabía ^^</p>
-        <p>Gracias por cada buenos días, por cada audio, por cada "te amo" a las tres de la mañana. Sueño con el día en que ya no tengamos que despedirnos, con nuestra casita y todo lo que viene.</p>
-        <p>Feliz aniversario, mi vida. Te amo con todo mi corazón.</p>
-        <p class="sig">Su Benja 🌷</p>
-      </div>
-    </div>
+    <button class="openl" id="openl">[ presione aquí para abrirla ]<span class="cursor" style="margin-left:6px"></span></button>
+    <div class="letter" id="letter" aria-live="polite"></div>
   </div>
 </section>
 
 <style>
-footer{background:var(--deep);color:#e6b3c4;text-align:center;padding:36px 18px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 14px 40px;text-align:center;color:var(--dim);font-size:13px}
 </style>
-<footer>Hecho con amor por Benja, para Kata · 4 años y contando</footer>
+<footer><span class="pr">~/nosotros $</span> exit<br>proceso terminado con código <span class="pink">♥</span> · benja para kata · 4 años y contando</footer>
 
 <script>
 {
-const start=new Date(2022,10,27), first=new Date(2021,7,30), now=new Date();
-const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const dd=(a,b)=>Math.round((b-a)/864e5);
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('es-CL');
-const days=dd(start,today);
-let m=(today.getFullYear()-start.getFullYear())*12+today.getMonth()-start.getMonth(); if(today.getDate()<27)m--;
-document.getElementById('days').textContent=fmt(days);
-document.getElementById('weeks').textContent=fmt(Math.floor(days/7));
-document.getElementById('months').textContent=fmt(m);
-document.getElementById('known').textContent=fmt(dd(first,today));
+const clamp=x=>x<0?0:x>1?1:x, ease=x=>1-(1-clamp(x))**3;
+const hs=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.getElementById('go').addEventListener('click',()=>document.getElementById('contador').scrollIntoView({behavior:'smooth'}));
+/* ---------- contador ---------- */
+const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const start=new Date(2022,10,27), first=new Date(2021,7,30);
+const dd=(a,b)=>Math.round((b-a)/864e5);
+const DAYS=dd(start,today);
+let mo=(today.getFullYear()-start.getFullYear())*12+today.getMonth()-start.getMonth(); if(today.getDate()<27)mo--;
+$('days').textContent=fmt(DAYS);$('weeks').textContent=fmt(Math.floor(DAYS/7));$('months').textContent=fmt(mo);$('known').textContent=fmt(dd(first,today))+' días';
 
+/* ---------- arte ---------- */
+const cv=$('art'), cx=cv.getContext('2d');
+let W=0,H,cols,rows,cw,ch,fs,R=[],G=[],T=[];
+const GOLD=['#5a4317','#7a5a1e','#9c7526','#b98d2e','#d4a945','#e8c25a','#f3d77d','#fae7a6'];
+const BROWN=['#1c1309','#25190c','#2f2010','#3a2914','#463219'];
+const GREEN=['#2c5a2a','#3a7234','#4d8a3f','#5fa14b','#79b85a'];
+const FLOW=['#e5534b','#3d6fe0','#b259d9','#f4f1ea','#f5c542','#ff8fb1'];
+const S=[0,2.6,5.2,7.8,10.4,13,15.6], END=18.4;
+const ground=u=>.75+.025*Math.sin(u*9)+.015*Math.sin(u*23);
+const halfw=v=>.12+.13*((v-.1)/.65);
+function bell(u,v){
+  if(v<.1||v>ground(u))return false;
+  let hw=halfw(v);
+  if(v<.17)hw*=Math.sqrt(Math.max(0,1-((.17-v)/.07)**2));
+  return Math.abs(u-.5)<hw;
+}
+function size(){
+  W=cv.parentElement.clientWidth; H=Math.round(W*1.12);
+  const d=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*d); cv.height=Math.round(H*d); cv.style.height=H+'px';
+  cx.setTransform(d,0,0,d,0,0);
+  cols=W<480?54:74; cw=W/cols; fs=cw/.6; ch=fs*1.04; rows=Math.ceil(H/ch);
+  cx.font=`${fs}px "JetBrains Mono",ui-monospace,monospace`; cx.textBaseline='top';
+  R=[];for(let i=0;i<18;i++)R.push({x:.37+hs(i,1,9)*.11,y:.24+hs(i,2,9)*.44,w:.012+hs(i,3,9)*.022,h:.035+hs(i,4,9)*.07,k:Math.floor(hs(i,5,9)*3)});
+  G=[];for(let i=0;i<24;i++)G.push({x:(.515+hs(i,6,9)*.13)*W,y:(.29+hs(i,7,9)*.43)*H,r:(2.2+hs(i,8,9)*3.6)*cw,c:FLOW[i%6]});
+  T=[.07,.16,.25,.33,.68,.77,.86,.94].map((u,i)=>({x:Math.floor(u*cols),y:Math.floor((ground(u)+.05+hs(i,2,4)*.1)*rows)}));
+}
+function cell(x,y,t){
+  const u=(x+.5)/cols, v=(y+.5)/rows, px=u*W, py=v*H;
+  let c=null,col=null;
+  // oro()
+  if(hs(x,y,2)<ease(t/2.4)){
+    const p=hs(Math.floor(x/6),Math.floor(y/4),1), k=hs(x,y,3);
+    c='.,:;+*'[Math.floor(k*6)];
+    col=p>.55?GOLD[2+Math.floor(k*4)]:BROWN[1+Math.floor(k*4)];
+  }
+  // pradera()
+  if(t>=S[1]&&v>ground(u)){
+    const top=1-(1-ground(u))*ease((t-S[1])/2.4);
+    if(v>top){
+      const k=hs(x,y,4);
+      if(k<.15){c='*o@'[Math.floor(hs(x,y,6)*3)];col=FLOW[Math.floor(hs(x,y,5)*6)]}
+      else{const sw=Math.sin(t*1.8+u*7+v*11);c=sw>.4?'/':sw<-.4?'\\':'|';if(k>.8)c=',';col=GREEN[Math.floor(k*5)]}
+    }
+  }
+  // aura()
+  const inB=bell(u,v);
+  if(t>=S[2]&&inB&&v<.1+.68*ease((t-S[2])/2.2)){
+    const k=hs(x,y,8), sh=.5+.5*Math.sin(t*2.2+x*.45+y*.3);
+    c=k<.45?'#':k<.72?'=':k<.9?'%':'*'; col=GOLD[3+Math.floor((k*.5+sh*.5)*4.99)];
+    if(v>.17&&Math.abs(Math.abs(u-.5)-halfw(v))<1.2/cols){c='|';col='#fff1b8'}
+  }
+  // manto()
+  if(t>=S[3]&&inB){
+    const n=(t-S[3])*7;
+    for(let i=0;i<R.length&&i<n;i++){const r=R[i];if(u>r.x&&u<r.x+r.w&&v>r.y&&v<r.y+r.h){c='█▓▒'[r.k];col=['#141210','#ece6d8','#a8a6a0'][r.k];break}}
+  }
+  // vestido()
+  if(t>=S[4]&&inB&&u>.5){
+    const n=(t-S[4])*9;
+    for(let i=0;i<G.length&&i<n;i++){const g=G[i],r=g.r*ease((t-S[4]-i/9)/1.2),d=Math.hypot(px-g.x,(py-g.y)*.9);
+      if(d<r){if(Math.abs(d-r*.72)<cw*.8){c='o';col=g.c}else if(d<r*.32){c='@';col=g.c}else{c='·';col='#f3d77d'}break}}
+  }
+  // nosotros()
+  if(t>=S[5]){
+    const a=ease((t-S[5])/2);
+    const e1=((px-.47*W)/(4.3*cw))**2+((py-.155*H)/(2.4*ch))**2;
+    const e2=((px-.556*W)/(3.1*cw))**2+((py-.262*H)/(2.7*ch))**2;
+    const e3=((px-.585*W)/(4.4*cw))**2+((py-.255*H)/(3.6*ch))**2;
+    if(hs(x,y,7)<a){
+      if(e1<1){c='@&%@'[Math.floor(hs(x,y,9)*4)];col=hs(x,y,10)<.18?'#5fa14b':['#1b2416','#28331d','#14130e'][Math.floor(hs(x,y,11)*3)]}
+      else if(e2<1){c='░';col='#f1caa9'}
+      else if(e3<1&&px>.556*W-cw){c='~';col=['#c4622d','#d8783a','#a94f22'][Math.floor(hs(x,y,12)*3)]}
+    }
+  }
+  // tulipanes()
+  if(t>=S[6]){
+    for(let i=0;i<T.length;i++){const tp=T[i],gr=ease((t-S[6]-i*.15)/1.6),stem=Math.round(3*gr);
+      if(gr<=0)continue;
+      if(x===tp.x&&y>tp.y&&y<=tp.y+stem){c='|';col='#5fa14b'}
+      if(y===tp.y&&gr>.6){if(x===tp.x){c='♥';col='#ff7aa2'}else if(x===tp.x-1){c='(';col='#ff9dbb'}else if(x===tp.x+1){c=')';col='#ff9dbb'}}
+    }
+  }
+  // luz que recorre la campana
+  if(t>=S[2]+2.2&&inB&&c){const pos=((t-S[2]-2.2)*.32)%1.9-.35, s=u-(1-v)*.55;if(Math.abs(s-pos)<.022)col='#fff4b8'}
+  return c?[c,col]:null;
+}
+function paint(t){
+  cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const r=cell(x,y,t);if(r){cx.fillStyle=r[1];cx.fillText(r[0],x*cw,y*ch)}}
+  for(let i=0;i<55;i++){
+    const tw=Math.sin(t*2.1+i*1.93);if(tw<.35)continue;
+    const x=Math.floor(((hs(i,3,1)*cols+t*.6*(hs(i,5,1)-.5))%cols+cols)%cols), y=Math.floor(((hs(i,4,1)*rows-t*.5*hs(i,6,1))%rows+rows)%rows);
+    cx.fillStyle=tw>.8?'#fffbe8':'#f3d77d';cx.fillText(tw>.8?'+':'·',x*cw,y*ch);
+  }
+}
+
+/* ---------- panel de código ---------- */
+const NAMES=['oro','pradera','aura','manto','vestido','nosotros','tulipanes'];
+const CODE=[
+`function oro(t){
+  // hoja de oro, copo a copo, en parches cuadrados
+  each((x,y)=>{
+    if(hash(x,y)>t/2.4)return;
+    const k=hash(x,y), p=hash(x/6|0,y/4|0);
+    tint(x,y,'.,:;+*'[k*6|0], p>.55?ORO:CAFE);
+  });
+}`,
+`function pradera(t){
+  // un acantilado de flores crece, y el pasto se mece con el viento
+  each((x,y,u,v)=>{
+    if(v<suelo(u))return;
+    const sw=Math.sin(t*1.8+u*7+v*11);
+    tint(x,y, hash(x,y)<.15?'*':'|', FLORES);
+  });
+}`,
+`function aura(t){
+  // una campana dorada nos envuelve; la luz la recorre
+  const lleno=ease(t/2.2)*0.68;
+  each((x,y,u,v)=>{
+    if(!campana(u,v)||v>lleno)return;
+    tint(x,y,'=:#'[hash(x,y)*3|0], ORO, brillo(t));
+  });
+}`,
+`function manto(t){
+  // el manto de él: bloques negros, blancos y plateados
+  BLOQUES.forEach((b,i)=>{
+    if(i>t*7)return;
+    fill(b,'█▓▒'[b.k]);   // los plateados brillan
+  });
+}`,
+`function vestido(t){
+  // el vestido de ella florece: anillos que no paran de crecer
+  ANILLOS.forEach((a,i)=>{
+    const r=a.r*ease(t-i/9);
+    ring(a.x,a.y,r,'o',a.color);
+  });
+}`,
+`function nosotros(t){
+  // y después, los dos: su carita, mi pelo, cerquita
+  const yo=ovalo(.47,.15), ella=ovalo(.55,.26);
+  pintar(yo,'@&%',RULOS);
+  pintar(ella,'░',PIEL); pelo(ella,'~',COBRE);
+}`,
+`function tulipanes(t){
+  // y tulipanes, porque siempre fue mi 🌷
+  TULIPANES.forEach((p,i)=>{
+    tallo(p,'|',3*ease(t-i*.15));
+    flor(p,'(♥)',ROSA);
+  });
+  return 'te amo';
+}`
+];
+function hl(line){
+  let cm='';const i=line.indexOf('//');if(i>=0){cm=line.slice(i);line=line.slice(0,i)}
+  const s=esc(line).replace(/\b(function|const|let|for|if|return)\b/g,'<b class=kw>$1</b>')
+    .replace(/(?<![<\/\w])([a-zA-Z_]\w*)(?=\()/g,'<b class=fn>$1</b>')
+    .replace(/(?<![\w#])(\d+(?:\.\d+)?|\.\d+)(?!\w)/g,'<b class=nu>$1</b>');
+  return s+(cm?'<b class=cm>'+esc(cm)+'</b>':'');
+}
+let lastSrc='';
+function panel(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const done=t>=END-.2;
+  const n=done?1e9:Math.floor((t-S[k])*95);
+  const txt=CODE[k].slice(0,n), base=112+k*11;
+  const html=txt.split('\n').map((l,i)=>`<span class=ln>${base+i}</span>${hl(l)}`).join('\n')+'<span class="cursor"></span>';
+  if(html!==lastSrc){$('src').innerHTML=html;lastSrc=html}
+  $('step').innerHTML=`paso ${k+1}/7 &nbsp;${NAMES[k]}() &nbsp;<i>${'■'.repeat(k+1)}${'□'.repeat(6-k)}</i>`;
+  $('clock').textContent='t '+t.toFixed(1).padStart(4,'0')+'s';
+  const p=ease(t/END);
+  $('meta').textContent=`días ${fmt(Math.round(DAYS*p))}/${fmt(DAYS)} · mensajes ${fmt(Math.round(958469*p))} · km ${fmt(Math.round(62000*p))}`;
+  const cap='> "nosotros", benja & kata, 2022–2026';
+  $('cap').textContent=t>END?cap.slice(0,Math.floor((t-END)*28)):'';
+}
+
+let t0=performance.now(), visible=true, raf=0, last=0;
+function frame(nowt){
+  raf=requestAnimationFrame(frame);
+  const t=(nowt-t0)/1000;
+  const fps=t>END+2?14:26; if(nowt-last<1000/fps)return; last=nowt;
+  if(!visible)return;
+  paint(t);panel(t);
+}
+function boot(){
+  size();
+  if(reduce){const t=END+3;paint(t);panel(t);return}
+  cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(frame);
+}
+const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting});io.observe(cv);
+const ro=new ResizeObserver(()=>{const w=cv.parentElement.clientWidth;if(W&&Math.abs(w-W)>2){size();if(reduce)paint(END+3)}});ro.observe(cv.parentElement);
+let booted=false;const go=()=>{if(!booted){booted=true;boot()}};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
+$('again').addEventListener('click',()=>{if(reduce)return;t0=performance.now();lastSrc=''});
+
+/* ---------- quiz ---------- */
 const Q=[
- {q:'¿Qué fue lo primero que me preguntó por WhatsApp?',o:['Si quería un 7 en la prueba','Cómo se llamaba mi mamá','Mi Instagram','Si me gustaba BTS'],a:1,e:'30 de agosto de 2021: "una pregunta, tu mamá cmo se llama" y un NSJDWKKSWLLSWLW. Le respondí "Carolina" doce minutos después.'},
- {q:'¿A quién le dijo su primer "te amo" en este chat?',o:['A mí, obvio','A Jungkook','A Robert','A su mamá'],a:2,e:'"te amo robert", 13 de septiembre de 2021. Al otro día fue para Edward. Yo tuve que esperar.'},
- {q:'¿En qué mes creía yo que era nuestro aniversario?',o:['Octubre','Diciembre','Septiembre','Nunca me he equivocado'],a:0,e:'Junio de 2023: "nuestro aniversario es el 27 de octubre cierto bebé?" y usted: "noviembre amor". Perdón t.t'},
+ {q:'¿Qué fue lo primero que me preguntó por WhatsApp?',o:['Si quería un 7 en la prueba','Cómo se llamaba mi mamá','Mi Instagram','Si me gustaba BTS'],a:1,e:'30-08-2021: "una pregunta, tu mamá cmo se llama" y un NSJDWKKSWLLSWLW. Le respondí "Carolina" doce minutos después.'},
+ {q:'¿A quién le dijo su primer "te amo" en este chat?',o:['A mí, obvio','A Jungkook','A Robert','A su mamá'],a:2,e:'"te amo robert", 13-09-2021. Al otro día fue para Edward. Yo tuve que esperar.'},
+ {q:'¿En qué mes creía yo que era nuestro aniversario?',o:['Octubre','Diciembre','Septiembre','Nunca me he equivocado'],a:0,e:'Junio 2023: "nuestro aniversario es el 27 de octubre cierto bebé?" y usted: "noviembre amor". Perdón t.t'},
  {q:'¿Quién de los dos ha escrito más veces "te amo"?',o:['Usted','Yo','Empatados','La Carolina'],a:1,e:'Yo con 14.957, usted con 10.401. Pero los suyos valen doble.'},
  {q:'¿Cuántos mensajes nos hemos mandado?',o:['Unos 96 mil','Unos 300 mil','Casi un millón','Más de 5 millones'],a:2,e:'958.469 mensajes. Si los imprimiéramos, no nos cabrían en la casita.'},
- {q:'¿Qué me dijo el día que nos hicimos oficiales?',o:['"Por fin"','"Tú ya eras mi pololo pero no lo sabías"','"Era hora, Benja"','"Ya, pero mañana"'],a:1,e:'28 de noviembre de 2022. Yo se lo iba a pedir romántico y usted me ganó.'},
+ {q:'¿Qué me dijo el día que nos hicimos oficiales?',o:['"Por fin"','"Tú ya eras mi pololo pero no lo sabías"','"Era hora, Benja"','"Ya, pero mañana"'],a:1,e:'28-11-2022. Yo se lo iba a pedir romántico y usted me ganó.'},
  {q:'Aparte de texto, ¿qué es lo que más nos mandamos?',o:['Fotos','Audios','Stickers','Videos'],a:2,e:'65.081 stickers, contra 14.015 fotos y 10.185 audios.'},
- {q:'Más o menos, ¿cuántos kilómetros hemos recorrido para vernos?',o:['Unos 6.000','Unos 20.000','Unos 62.000','Unos 400.000'],a:2,e:'Unos 62.000 km entre buses y escapadas: una vuelta y media a la Tierra. Más abajo está el detalle.'},
+ {q:'Más o menos, ¿cuántos kilómetros hemos recorrido para vernos?',o:['Unos 6.000','Unos 20.000','Unos 62.000','Unos 400.000'],a:2,e:'Unos 62.000 km entre los dos: una vuelta y media a la Tierra. Más abajo está el detalle.'},
  {q:'¿A qué hora hablamos más?',o:['En la mañana','A la hora de almuerzo','Entre las 11 de la noche y la medianoche','A las 4 de la tarde'],a:2,e:'85.658 mensajes a las 11 de la noche. Somos de noche, bebé.'}
 ];
-const card=document.getElementById('qcard'); let i=0,score=0;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(){
-  if(i>=Q.length){
-    const msg=score===Q.length?'¡Perfecto! Usted me conoce mejor que nadie.':score>=5?'¡Muy bien, mi amor! Casi perfecto.':'Hmm… vamos a tener que hablar más (¿más?).';
-    card.innerHTML=`<div class="q">${score} de ${Q.length}</div><p>${msg}</p><p>Su premio: un abrazo larguísimo, canjeable en persona. Siga bajando: ahora sí, la historia y los números.</p><div class="nav"><button class="next" id="again">Jugar otra vez</button></div>`;
-    document.getElementById('again').addEventListener('click',()=>{i=0;score=0;show()});return;
+const card=$('qcard');let qi=0,score=0,cur=null;
+function showQ(){
+  if(qi>=Q.length){
+    const msg=score===Q.length?'perfecto. usted me conoce mejor que nadie.':score>=6?'muy bien, mi amor. casi perfecto.':'hmm… vamos a tener que hablar más (¿más?).';
+    card.innerHTML=`<div class="qn">resultado</div><div class="q">${score}/${Q.length} <span class="gold">${'■'.repeat(score)}</span><span class="dim">${'□'.repeat(Q.length-score)}</span></div><p style="margin:0">// ${msg}</p><p style="margin:8px 0 0">premio: un abrazo larguísimo, canjeable en persona. siga bajando: ahora sí, la historia y los números.</p><div class="nav"><span></span><button class="next" id="qa">[ jugar otra vez ]</button></div>`;
+    $('qa').addEventListener('click',()=>{qi=0;score=0;showQ()});cur=null;return;
   }
-  const x=Q[i];
-  card.innerHTML=`<div class="qn">Pregunta ${i+1} de ${Q.length}</div><div class="q">${esc(x.q)}</div><div class="opts">${x.o.map((t,j)=>`<button class="opt" data-j="${j}">${esc(t)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="nav"><span>${score} correctas</span><button class="next" id="nx" hidden>${i===Q.length-1?'Ver resultado':'Siguiente'}</button></div>`;
-  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
-    const j=+b.dataset.j, ok=j===x.a; if(ok)score++;
-    card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('ok')});
-    if(!ok)b.classList.add('no');
-    document.getElementById('fb').textContent=(ok?'¡Sí! ':'Casi… ')+x.e;
-    const nx=document.getElementById('nx'); nx.hidden=false; nx.focus();
-    nx.addEventListener('click',()=>{i++;show()});
-  }));
+  const x=Q[qi];cur=x;
+  card.innerHTML=`<div class="qn">pregunta ${qi+1}/${Q.length}</div><div class="q">${esc(x.q)}</div><div class="opts">${x.o.map((t,j)=>`<button class="opt" data-j="${j}"><span class="k">[${j+1}]</span> ${esc(t)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="nav"><span>${score} correctas</span><button class="next" id="nx" hidden>${qi===Q.length-1?'[ ver resultado ]':'[ siguiente → ]'}</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.j)));
 }
-show();
+function pick(j){
+  const x=cur;if(!x)return;const opts=card.querySelectorAll('.opt');if(opts[0].disabled)return;
+  const ok=j===x.a;if(ok)score++;const sc=card.querySelector('.nav span');if(sc)sc.textContent=score+' correctas';
+  opts.forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('ok')});
+  if(!ok)opts[j].classList.add('no');
+  $('fb').innerHTML=(ok?'<span class=ok>✔ correcto.</span> ':'<span class=no>✘ casi…</span> ')+esc(x.e);
+  const nx=$('nx');nx.hidden=false;nx.focus();nx.addEventListener('click',()=>{qi++;showQ()});
+}
+showQ();
+document.addEventListener('keydown',e=>{
+  if(!cur)return;
+  const r=card.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const n=+e.key;if(n>=1&&n<=4)pick(n-1);
+});
 
-document.getElementById('seal').addEventListener('click',()=>{
-  document.getElementById('seal').hidden=true;
-  const p=document.getElementById('paper'); p.hidden=false; p.scrollIntoView({behavior:'smooth',block:'start'});
+/* ---------- git log ---------- */
+const LOG=[
+ ['5a1c0de','may 2021','La primera conversación','Ninguno de los dos sabía lo que venía.',''],
+ ['30a8b21','30 ago 2021','Su primer WhatsApp','Usted me escribió para preguntarme algo muy romántico:','una pregunta · tu mamá · cmo se llama · NSJDWKKSWLLSWLW'],
+ ['13e9f07','13 sep 2021','Su primer "te amo" en el chat…','…no fue para mí. Fue para Robert. Al día siguiente, para Edward. Yo esperé mi turno.','te amo robert'],
+ ['6dec21a','6 dic 2021','Mi primer "te amo"','Escondido entre una reflexión muy profunda de las 11 de la noche. Era en serio.',''],
+ ['23f3137','23 mar 2022','El día que más hablamos','3.137 mensajes en un día. Ya estábamos imaginando vivir juntos.',''],
+ ['27b11c0','27 nov 2022','Oficialmente pololos','Yo quería pedírselo de forma romántica, pero usted se me adelantó con la mejor frase:','tu ya eras mi pololo pero no lo sabías'],
+ ['27c12d1','27 dic 2022','Nuestro primer mes','Le escribí a las 00:00 en punto: "FELIZ MES, el mejor mes del año".',''],
+ ['24f0623','24 jun 2023','fix: el mes del aniversario','Yo juraba que era en octubre. Usted, con paciencia:','noviembre amor'],
+ ['8a1f0b0','2023–2026','62.000 km de buses','Terminales, ruta 5 a medianoche y reencuentros que valieron cada hora.',''],
+ ['2026a51','nov 2026','Su licenciatura en psicología','Cuatro años viéndola crecer. Qué orgullo más grande, mi psicóloga.',''],
+ ['4e7e127','27 nov 2026','4 años','Con kilómetros de por medio, pero acá seguimos. Y vamos por muchos más.','']
+];
+$('log').innerHTML=LOG.map((c,i)=>`<div class="cm"><span class="h">commit ${esc(c[0])}</span>${i===LOG.length-1?' <span class="head">(HEAD -&gt; para-siempre)</span>':''}<div class="d">Date: ${esc(c[1])}</div><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p>${c[4]?`<q>${esc(c[4])}</q>`:''}</div>`).join('');
+
+/* ---------- barras ascii ---------- */
+function bars(){
+  document.querySelectorAll('.br .b').forEach(b=>{const w=Math.max(8,Math.floor(b.clientWidth/7.4));const n=Math.round(w*(+b.dataset.n)/14957);b.textContent='█'.repeat(n)+'░'.repeat(Math.max(0,w-n))});
+  const lb=$('lap');const w=Math.max(12,Math.floor(lb.clientWidth/7.4));const inner=w-2,n=Math.round(inner*1.55/2);lb.textContent='['+'█'.repeat(n)+'░'.repeat(Math.max(0,inner-n))+']';
+}
+bars();const bro=new ResizeObserver(bars);bro.observe($('kilometros'));
+
+/* ---------- órbita ascii ---------- */
+const orb=$('orbit');
+function orbit(t){
+  const Wc=34,Hc=13,cxx=17,cyy=6,g=[];
+  for(let y=0;y<Hc;y++){const row=[];for(let x=0;x<Wc;x++){
+    const dx=(x-cxx)/2,dy=y-cyy,d=Math.hypot(dx,dy);
+    if(d<3.6){row.push(hs(Math.floor(x+t*2),y,3)>.62?'<span class=l>#</span>':'<span class=e>o</span>')}
+    else if(Math.abs(d-5.6)<.5)row.push('·');
+    else row.push(' ');
+  }g.push(row)}
+  const a=t*.9,hx=Math.round(cxx+Math.cos(a)*5.6*2),hy=Math.round(cyy+Math.sin(a)*5.6);
+  if(hy>=0&&hy<Hc&&hx>=0&&hx<Wc)g[hy][hx]='<span class=h>♥</span>';
+  orb.innerHTML=g.map(r=>r.join('')).join('\n');
+}
+orbit(0);
+if(!reduce){let ot=0;setInterval(()=>{const r=orb.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){ot+=.12;orbit(ot)}},120)}
+
+/* ---------- carta ---------- */
+const CARTA=`Mi Kata, mi amor:
+
+Usted no sabe lo chistoso que es leer cómo empezamos. Un "tu mamá cmo se llama" y un teclazo, y de ahí no paramos más. Casi un millón de mensajes después, todavía me pongo contento cada vez que me sale su nombre en la pantalla.
+
+Cuatro años, amor. En este tiempo la vi crecer muchísimo: la vi estudiar, cansarse, levantarse otra vez y terminar su licenciatura con unas notas que me tienen orgulloso hasta hoy. Y entremedio, casi 62.000 kilómetros de buses para vernos, que volvería a recorrer todos. La vi reírse con mis tonteras, aguantarme los stickers y corregirme cuando me equivoqué de mes (nunca más, lo juro).
+
+También sé que no todo ha sido fácil, sobre todo este año, y que la distancia pesa. Por eso quiero que esto no sea solo un regalo bonito: quiero que sea un recordatorio de que la elijo a usted, todos los días, y que quiero seguir demostrándoselo con hechos.
+
+Le debo una petición de pololeo romántica, así que aquí va, con cuatro años de atraso: ¿quiere seguir siendo mi polola? Yo ya sé que sí. Usted ya era mi polola, aunque no lo sabía ^^
+
+Gracias por cada buenos días, por cada audio, por cada "te amo" a las tres de la mañana. Sueño con el día en que ya no tengamos que despedirnos, con nuestra casita y todo lo que viene.
+
+Feliz aniversario, mi vida. Te amo con todo mi corazón.
+`;
+const SIG='<span class=sig>— su Benja 🌷</span>';
+$('openl').addEventListener('click',()=>{
+  $('openl').hidden=true;const el=$('letter');
+  if(reduce){el.textContent=CARTA;el.insertAdjacentHTML('beforeend',SIG);return}
+  let i=0;const tick=setInterval(()=>{i+=4;
+    if(i>=CARTA.length){clearInterval(tick);el.textContent=CARTA;el.insertAdjacentHTML('beforeend',SIG);return}
+    el.textContent=CARTA.slice(0,i);el.insertAdjacentHTML('beforeend','<span class="cursor"></span>')},16);
+  el.addEventListener('click',()=>{i=CARTA.length},{once:true});
 });
 }
 </script>
