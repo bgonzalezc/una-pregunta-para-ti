@@ -36,6 +36,40 @@ h1{font-size:clamp(30px,6.5vw,44px)}h2{font-size:clamp(28px,6vw,38px)}
 <body>
 
 <style>
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;overflow:hidden;background-color:#ffc9da;background-image:linear-gradient(90deg,rgba(255,255,255,.55) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.55) 50%,transparent 50%);background-size:44px 44px;transition:opacity .5s ease}
+#gate.out{opacity:0;pointer-events:none}
+#gate .note{margin:0;max-width:440px;width:100%;text-align:center;padding-top:76px}
+#gate .gcat{position:absolute;top:-58px;left:50%;width:124px;transform:translateX(-50%) rotate(1.2deg)}
+#gate .buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+#gyes{transition:transform .2s ease}
+#gno{background:var(--pale);position:relative;z-index:10;touch-action:none;transition:transform .22s ease}
+#ghint{min-height:1.5em;margin:14px 0 0;font-weight:700;color:var(--soft)}
+body.locked{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#gno,#gyes,#gate{transition:none}}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gq">
+  <div class="note">
+    <svg class="gcat" viewBox="0 0 120 112" aria-hidden="true" stroke="#5a1233" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="20,42 26,8 54,28" fill="#fff"/><polygon points="100,42 94,8 66,28" fill="#fff"/>
+      <polygon points="28,34 31,18 44,29" fill="#ffc2d6" stroke="none"/><polygon points="92,34 89,18 76,29" fill="#ffc2d6" stroke="none"/>
+      <ellipse cx="60" cy="58" rx="48" ry="38" fill="#fff"/>
+      <ellipse cx="28" cy="68" rx="9" ry="5.5" fill="#ffb3cb" stroke="none"/><ellipse cx="92" cy="68" rx="9" ry="5.5" fill="#ffb3cb" stroke="none"/>
+      <g fill="none"><path d="M33 58 Q40 49 47 58"/><path d="M73 58 Q80 49 87 58"/></g>
+      <ellipse cx="60" cy="63" rx="4" ry="2.8" fill="#e8457c" stroke="none"/>
+      <path d="M51 69 Q55.5 75 60 69 Q64.5 75 69 69" fill="none"/>
+      <polygon points="60,95 38,84 38,106" fill="#e8457c"/><polygon points="60,95 82,84 82,106" fill="#e8457c"/><circle cx="60" cy="95" r="6" fill="#ff8fb1"/>
+    </svg>
+    <h1 id="gq">¿quieres pasar a nuestro aniversario? 🥺</h1>
+    <p class="muted" style="margin:0">te preparé algo, mi amor</p>
+    <div class="buttons">
+      <button class="btn" id="gyes">Sí 💖</button>
+      <button class="btn" id="gno">No</button>
+    </div>
+    <p id="ghint" aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
 .hero{margin-top:86px;max-width:760px;padding-top:70px;text-align:center}
 #cat{position:absolute;top:-62px;left:50%;width:130px;transform:translateX(-50%) rotate(1.2deg)}
 .tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
@@ -246,6 +280,32 @@ const clamp=x=>x<0?0:x>1?1:x, ease=x=>1-(1-clamp(x))**3;
 const hs=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hearts(){if(reduce)return;for(let i=0;i<36;i++){const h=document.createElement('span');h.className='heart';h.textContent=['🎀','💖','💕','🌸'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.animationDuration=3+Math.random()*3+'s';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}}
+
+/* ---------- pregunta de entrada ---------- */
+document.body.classList.add('locked');
+{
+ const gy=$('gyes'),gn=$('gno'),gh=$('ghint');
+ const frases=['¿segura? 🥺','ese botón no funciona :3','jeje, intenta de nuevo','mejor aprieta el sí 💖','el no se fue a dar una vuelta','no hay forma, mi amor','son 4 años, no me puede decir que no 😤'];
+ let intentos=0,ys=1,dx=0,dy=0;
+ function huir(e){
+  if(e)e.preventDefault();
+  const r=gn.getBoundingClientRect(),m=16;
+  const maxX=Math.max(m,innerWidth-r.width-m),maxY=Math.max(m,innerHeight-r.height-m);
+  const yr=gy.getBoundingClientRect();let x,y,n=0;
+  do{x=m+Math.random()*(maxX-m);y=m+Math.random()*(maxY-m);n++}
+  while(n<30&&x<yr.right+12&&x+r.width>yr.left-12&&y<yr.bottom+12&&y+r.height>yr.top-12);
+  dx+=x-r.left;dy+=y-r.top;gn.style.transform=`translate(${dx}px,${dy}px)`;
+  gh.textContent=frases[intentos%frases.length];intentos++;
+  ys=Math.min(ys+.1,1.8);gy.style.transform=`scale(${ys})`;
+ }
+ gn.addEventListener('mouseenter',huir);gn.addEventListener('pointerdown',huir);gn.addEventListener('click',huir);
+ gn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')huir(e)});
+ gy.addEventListener('click',()=>{
+  const g=$('gate');g.classList.add('out');document.body.classList.remove('locked');
+  setTimeout(()=>g.remove(),600);scrollTo(0,0);hearts();
+  if(window.__startArt)window.__startArt();
+ });
+}
 
 /* ---------- contador ---------- */
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -830,8 +890,9 @@ async function play(scene){
 }
 const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting});io.observe(cv);
 let rT=0;const ro=new ResizeObserver(()=>{const w=cv.parentElement.clientWidth;if(SCN&&W&&Math.abs(w-W)>2){clearTimeout(rT);rT=setTimeout(async()=>{busy=true;await build();busy=false;if(reduce)paint(SCN.END+4)},150)}});ro.observe(cv.parentElement);
-let booted=false;const go=()=>{if(!booted){booted=true;play(KISS)}};
-(document.fonts?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
+let booted=false,opened=false;const go=()=>{if(!booted&&opened){booted=true;play(KISS)}};
+window.__startArt=()=>{opened=true;go()};
+let fontsOk=false;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fontsOk=true;go()});
 document.querySelectorAll('.tabs .btn').forEach(b=>b.addEventListener('click',()=>play(SCENES.find(s=>s.id===b.dataset.s))));
 $('again').addEventListener('click',()=>play(SCN||KISS));
 
