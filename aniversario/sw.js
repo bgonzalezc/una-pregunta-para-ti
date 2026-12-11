@@ -1,6 +1,6 @@
 // Guarda la página para que abra rápido y también sin internet.
 // Siempre intenta traer la versión más nueva primero.
-const CACHE = 'aniversario-v2';
+const CACHE = 'aniversario-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './preview.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
